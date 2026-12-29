@@ -3,6 +3,7 @@
 // record and calls back into the controller (updateField, pad redraw) for local and
 // remote edits alike.
 
+import { PARTS, chosen, monsterSVG } from './monster.js';
 import { findArea, areaPath } from './fill.js';
 import { background, figure } from './art.js';
 
@@ -14,6 +15,22 @@ export const CRAYONS = [
 // People come in many colors, so drawing yourself and your family needs these.
 const SKIN = ['#FBE3D0', '#F3CBA5', '#DDA676', '#B97F50', '#8D5A34', '#5F3A20', '#3B2415', '#111111', '#8E96A8'];
 const SIZES = [5, 12, 26];
+// Shapes are drawn as ordinary crayon strokes, so they erase, fill, undo and sync like any other.
+const SHAPES = [{ id: 'circle', name: 'Circle' }, { id: 'box', name: 'Square' }, { id: 'triangle', name: 'Triangle' }, { id: 'star', name: 'Star' }, { id: 'heart', name: 'Heart' }, { id: 'line', name: 'Straight line' }];
+const ring = (n, fn) => Array.from({ length: n + 1 }, (_, i) => fn((i / n) * Math.PI * 2, i));
+const UNIT = { // corners in a box from -1 to 1
+  circle: ring(48, (a) => [Math.sin(a), -Math.cos(a)]),
+  box: [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]],
+  triangle: [[0, -1], [1, 1], [-1, 1], [0, -1]],
+  star: ring(10, (a, i) => { const r = i % 2 ? 0.42 : 1; return [r * Math.sin(a), -r * Math.cos(a)]; }),
+  heart: ring(48, (a) => [Math.sin(a) ** 3, -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 16]),
+  line: [[-1, -1], [1, 1]],
+};
+const shapePath = (id) => `M${UNIT[id].map(([x, y]) => `${(x * 9).toFixed(1)} ${(y * 9).toFixed(1)}`).join('L')}`;
+function shapePoints(id, x0, y0, x1, y1) {
+  if (id === 'line') return [x0, y0, x1, y1];
+  return UNIT[id].flatMap(([x, y]) => [Math.round((x0 + x1) / 2 + (x * (x1 - x0)) / 2), Math.round((y0 + y1) / 2 + (y * (y1 - y0)) / 2)]);
+}
 const STAMP_SIZES = [56, 90, 140];
 const STAMPS = ['⭐', '❤️', '😀', '😢', '😠', '😟', '😴', '🌈', '☀️', '🌧️', '⚡', '🐶', '🐱', '🦖', '🌸', '🏠', '👍', '🎵'];
 export const MOODS = [{ e: '😀', t: 'Great' }, { e: '🙂', t: 'Good' }, { e: '😐', t: 'Okay' }, { e: '🙁', t: 'Not great' }, { e: '😢', t: 'Hard' }];
@@ -81,6 +98,8 @@ const ICON = {
   undo: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 7H4V2M4.5 7A8 8 0 1 1 4 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   redo: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 7h5V2M19.5 7A8 8 0 1 0 20 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   trash: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  shapes: '<svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><rect x="2.5" y="9.5" width="11" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15.5" cy="8.5" r="6" fill="#fff" stroke="currentColor" stroke-width="2"/></svg>',
+  save: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v11m-4.5-4.5L12 14l4.5-4.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   bucket: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M19.6 13.2c1.3 2 2 3.2 2 4.2a2 2 0 0 1-4 0c0-1 .7-2.2 2-4.2z" fill="var(--pick)" stroke="#1F2B4D" stroke-width="1.4"/><path d="M10.2 4.2l8.6 8.6-7.4 7.4a2 2 0 0 1-2.8 0l-5.8-5.8a2 2 0 0 1 0-2.8z" fill="#fff" stroke="#1F2B4D" stroke-width="2" stroke-linejoin="round"/><path d="M3.6 13h15l-7.2 7.2a2 2 0 0 1-2.8 0l-5.8-5.8c-.4-.4-.4-1 .8-1.4z" fill="var(--pick)"/><path d="M10.2 4.2l8.6 8.6-7.4 7.4a2 2 0 0 1-2.8 0l-5.8-5.8a2 2 0 0 1 0-2.8zM10.2 4.2L7.6 1.6" fill="none" stroke="#1F2B4D" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>',
   eraser: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 16l9-9 6 6-6 6H6z" fill="#F7A9C4" stroke="#1F2B4D" stroke-width="2" stroke-linejoin="round"/><path d="M12 7l3-3 6 6-3 3" fill="#fff" stroke="#1F2B4D" stroke-width="2" stroke-linejoin="round"/><path d="M12 20h9" stroke="#1F2B4D" stroke-width="2" stroke-linecap="round"/></svg>',
 };
@@ -117,13 +136,17 @@ function drawArea(key, aspect, bg, label) {
         <button type="button" class="tool" data-tool="fill" aria-pressed="false" aria-label="Fill bucket" title="Fill bucket: tap an area to color it in">${ICON.bucket}</button>
         <button type="button" class="tool" data-tool="eraser" aria-pressed="false" aria-label="Eraser" title="Eraser">${ICON.eraser}</button>
         <button type="button" class="tool" data-tool="stamp" aria-pressed="false" aria-label="Stickers" title="Stickers"><span class="emoji-ico">⭐</span></button>
-        <button type="button" class="tool" data-more aria-expanded="false" aria-label="Skin and hair colors" title="Skin and hair colors"><span class="skin-ico"></span></button>
+        <button type="button" class="tool" data-tool="shape" aria-pressed="false" aria-label="Shapes" title="Shapes: drag to draw one">${ICON.shapes}</button>
+        <button type="button" class="tool" data-more aria-expanded="false" aria-label="More colors" title="More colors"><span class="skin-ico"></span></button>
         <button type="button" class="tool" data-act="undo" aria-label="Undo my last mark" title="Undo my last mark">${ICON.undo}</button>
         <button type="button" class="tool" data-act="redo" aria-label="Redo" title="Redo" disabled>${ICON.redo}</button>
         <button type="button" class="tool" data-act="clear" aria-label="Clear drawing" title="Clear drawing">${ICON.trash}</button>
+        <button type="button" class="tool" data-act="save" aria-label="Download picture" title="Download picture">${ICON.save}</button>
       </div>
     </div>
-    <div class="skin-tray" hidden role="group" aria-label="Skin and hair colors">${SKIN.map((c, i) => `<button type="button" class="swatch" style="--c:${c}" data-color="${c}" aria-pressed="false" aria-label="${i < 7 ? `Skin or hair color ${i + 1}` : i === 7 ? 'Black' : 'Gray'}"></button>`).join('')}</div>
+    <div class="skin-tray" hidden role="group" aria-label="More colors">${SKIN.map((c, i) => `<button type="button" class="swatch" style="--c:${c}" data-color="${c}" aria-pressed="false" aria-label="${i < 7 ? `Skin or hair color ${i + 1}` : i === 7 ? 'Black' : 'Gray'}"></button>`).join('')}
+      <label class="any-color"><input type="color" value="#5DBB9A" data-anycolor>Any color</label></div>
+    <div class="shape-tray" hidden role="group" aria-label="Pick a shape">${SHAPES.map((s, i) => `<button type="button" class="shape-opt" data-shape="${s.id}" aria-pressed="${i === 0}" aria-label="${s.name}" title="${s.name}"><svg viewBox="-12 -12 24 24" width="26" height="26" aria-hidden="true"><path d="${shapePath(s.id)}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>`).join('')}</div>
     <div class="stamp-tray" hidden role="group" aria-label="Pick a sticker">${STAMPS.map((s, i) => `<button type="button" class="stamp" data-stamp="${s}" aria-pressed="${i === 0}">${s}</button>`).join('')}</div>
   </div>`;
 }
@@ -286,6 +309,12 @@ const T = {
     </div>
   </div>`,
 
+  monster: (b, id) => `<div class="blk game mm" data-b="${id}" data-game="monster" data-key="${esc(b.key)}">
+    <div class="mm-wrap"><div class="mm-stage"><div class="mm-pic"></div>
+      <div class="mm-actions"><button type="button" class="btn small primary" data-m="mix">Surprise me</button><button type="button" class="btn small" data-m="reset">Start over</button><button type="button" class="btn small" data-m="save">Download picture</button></div></div>
+      <div class="mm-side"><div class="mm-parts" role="group" aria-label="Part to change">${PARTS.map((p, i) => `<button type="button" class="mm-part" data-part="${p.id}" aria-pressed="${!i}"><span aria-hidden="true">${p.e}</span>${p.name}</button>`).join('')}</div>
+      <div class="mm-options" role="group"></div></div></div></div>`,
+
   match: (b, id) => `<div class="blk game fm" data-b="${id}" data-game="match" data-key="${esc(b.key)}">
     <div class="game-bar"><p class="game-status" aria-live="polite"></p><div class="game-actions"><button type="button" class="btn small" data-g="new">New game</button></div></div>
     <div class="fm-grid" style="--cols:${b.pairs.length * 2 > 12 ? 4 : b.pairs.length * 2 > 9 ? 4 : 3}"></div>
@@ -298,6 +327,27 @@ function render(b, id) {
   return fn ? fn(b, id) : '';
 }
 
+// ── Pictures to keep ────────────────────────────────────────────────
+function drawSvg(g, svg, w, h) {
+  svg.setAttribute('width', w); svg.setAttribute('height', h);
+  svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => { g.drawImage(img, 0, 0, w, h); resolve(); };
+    img.onerror = reject;
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
+  });
+}
+function savePNG(canvas, name) {
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }, 'image/png');
+}
+
 // ── Drawing ─────────────────────────────────────────────────────────
 class DrawPad {
   constructor(root, key, aspect, ctx) {
@@ -307,7 +357,7 @@ class DrawPad {
     this.canvas = root.querySelector('canvas');
     this.g = this.canvas.getContext('2d');
     this.color = CRAYONS.find((c) => c.c === ctx.me.color)?.c || CRAYONS[0].c;
-    this.size = 1; this.tool = 'pen'; this.stampChar = STAMPS[0];
+    this.size = 1; this.tool = 'pen'; this.stampChar = STAMPS[0]; this.shape = SHAPES[0].id;
     this.cur = null;
     this.redoStack = [];
     this.bindTools();
@@ -475,6 +525,7 @@ class DrawPad {
       }
       if (this.tool === 'fill') { this.fillAt(id, x, y); return; }
       cv.setPointerCapture?.(e.pointerId);
+      if (this.tool === 'shape') { this.cur = { id, pointer: e.pointerId, from: [x, y], p: null }; return; }
       const eraser = this.tool === 'eraser';
       this.cur = { id, pointer: e.pointerId };
       this.ctx.emit({
@@ -484,6 +535,11 @@ class DrawPad {
     });
     const move = (e) => {
       if (!this.cur || e.pointerId !== this.cur.pointer) return;
+      if (this.cur.from) {
+        this.cur.p = shapePoints(this.shape, ...this.cur.from, ...this.pos(e));
+        this.previewShape();
+        return;
+      }
       const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
       const pts = [];
       for (const ev of (events.length ? events : [e])) pts.push(...this.pos(ev));
@@ -491,13 +547,58 @@ class DrawPad {
     };
     const end = (e) => {
       if (!this.cur || e.pointerId !== this.cur.pointer) return;
-      this.ctx.emit({ type: 'stroke-end', canvas: this.key, id: this.cur.id });
+      const { id, from, p } = this.cur;
       this.cur = null;
+      if (from) { // a shape goes out in one piece when it's let go; a tap makes a small one
+        this.previewShape();
+        const [x, y] = from; const big = p && Math.hypot(...this.reach(p)) > 14;
+        this.putStroke({ id, by: this.ctx.me.id, c: this.color, w: SIZES[this.size], e: 0, p: big ? p : shapePoints(this.shape, x - 60, y - 60, x + 60, y + 60) });
+        return;
+      }
+      this.ctx.emit({ type: 'stroke-end', canvas: this.key, id });
     };
     cv.addEventListener('pointermove', move);
     cv.addEventListener('pointerup', end);
     cv.addEventListener('pointercancel', end);
     cv.addEventListener('lostpointercapture', end);
+  }
+
+  reach(p) {
+    const xs = p.filter((_, i) => i % 2 === 0); const ys = p.filter((_, i) => i % 2);
+    return [Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+  }
+
+  // The shape being dragged sits on its own canvas until it's let go.
+  previewShape() {
+    if (!this.cur?.p) { this.ghost?.remove(); this.ghost = null; return; }
+    if (!this.ghost) {
+      this.ghost = document.createElement('canvas');
+      this.ghost.className = 'ghost';
+      this.ghost.width = this.canvas.width; this.ghost.height = this.canvas.height;
+      this.stage.appendChild(this.ghost);
+    }
+    const g = this.ghost.getContext('2d');
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, this.ghost.width, this.ghost.height);
+    g.setTransform(this.scale, 0, 0, this.scale, 0, 0);
+    this.mark(g, { c: this.color, w: SIZES[this.size], p: this.cur.p }, 0);
+  }
+
+  putStroke(s) {
+    this.ctx.emit({ type: 'stroke-start', canvas: this.key, stroke: { ...s, p: s.p.slice(0, 2) } });
+    for (let i = 2; i < s.p.length; i += 4000) this.ctx.emit({ type: 'stroke-pts', canvas: this.key, id: s.id, p: s.p.slice(i, i + 4000) });
+    this.ctx.emit({ type: 'stroke-end', canvas: this.key, id: s.id });
+  }
+
+  async savePicture() {
+    const out = document.createElement('canvas');
+    out.width = 1600; out.height = Math.round((1600 * this.H) / this.W);
+    const g = out.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, out.width, out.height);
+    const svg = this.stage.querySelector('svg.bg');
+    if (svg?.childElementCount) await drawSvg(g, svg.cloneNode(true), out.width, out.height).catch(() => {});
+    g.drawImage(this.canvas, 0, 0, out.width, out.height);
+    savePNG(out, 'my-drawing.png');
   }
 
   bindTools() {
@@ -509,17 +610,24 @@ class DrawPad {
     const setColor = (c) => {
       this.color = c;
       r.style.setProperty('--pick', c); // the paint in the bucket
-      crayons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color === c && (this.tool === 'pen' || this.tool === 'fill'))));
+      crayons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color === c && ['pen', 'fill', 'shape'].includes(this.tool))));
     };
     const setTool = (t) => {
       this.tool = t;
       r.querySelectorAll('[data-tool]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tool === t)));
       r.querySelector('.stamp-tray').hidden = t !== 'stamp';
+      r.querySelector('.shape-tray').hidden = t !== 'shape';
       this.stage.dataset.tool = t;
       if (t === 'fill') this.printed(); // have it ready for the first tap
       setColor(this.color);
     };
-    crayons.forEach((b) => b.addEventListener('click', () => { if (this.tool !== 'fill') setTool('pen'); setColor(b.dataset.color); }));
+    crayons.forEach((b) => b.addEventListener('click', () => { if (this.tool !== 'fill' && this.tool !== 'shape') setTool('pen'); setColor(b.dataset.color); }));
+    r.querySelector('[data-anycolor]').addEventListener('input', (e) => { if (this.tool !== 'fill' && this.tool !== 'shape') setTool('pen'); setColor(e.target.value); });
+    r.querySelectorAll('[data-shape]').forEach((b) => b.addEventListener('click', () => {
+      this.shape = b.dataset.shape;
+      r.querySelectorAll('[data-shape]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+    r.querySelector('[data-act="save"]').addEventListener('click', () => this.savePicture());
     r.querySelectorAll('[data-size]').forEach((b) => b.addEventListener('click', () => {
       this.size = +b.dataset.size;
       r.querySelectorAll('[data-size]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -543,11 +651,7 @@ class DrawPad {
       if (s?.wipe) this.ctx.emit({ type: 'clear', canvas: this.key, id: s.id, by: s.by });
       else if (s?.s) this.ctx.emit({ type: 'stamp', canvas: this.key, stroke: s });
       else if (s?.f) this.ctx.emit({ type: 'fill', canvas: this.key, stroke: s });
-      else if (s) {
-        this.ctx.emit({ type: 'stroke-start', canvas: this.key, stroke: { ...s, p: s.p.slice(0, 2) } });
-        for (let i = 2; i < s.p.length; i += 4000) this.ctx.emit({ type: 'stroke-pts', canvas: this.key, id: s.id, p: s.p.slice(i, i + 4000) });
-        this.ctx.emit({ type: 'stroke-end', canvas: this.key, id: s.id });
-      }
+      else if (s) this.putStroke(s);
       this.syncRedo();
     });
     // Clearing can be undone, so it doesn't need an "are you sure".
@@ -1316,7 +1420,50 @@ function gameTrail(el, b, ctx, set) {
   return { render: renderSoon, renderNow, onField: renderSoon };
 }
 
-const GAMES = { drawguess: gameDrawGuess, charades: gameDrawGuess, tower: gameTower, match: gameMatch, trail: gameTrail };
+// ── Feelings Monster ────────────────────────────────────────────────
+// Each part is its own field, so two people can work on different parts at once.
+function gameMonster(el, b, ctx, set) {
+  const get = (part) => ctx.rec().fields[`${b.key}.${part}`];
+  const pic = el.querySelector('.mm-pic');
+  const optionsEl = el.querySelector('.mm-options');
+  let open = PARTS[0];
+
+  function renderNow() {
+    pic.innerHTML = monsterSVG(get, 'Your feelings monster');
+    const now = chosen(open, get);
+    const focused = optionsEl.contains(document.activeElement) ? document.activeElement.dataset.opt : null;
+    optionsEl.setAttribute('aria-label', open.name);
+    optionsEl.innerHTML = open.options.map((x, i) => `<button type="button" class="mm-opt" data-opt="${i}" aria-pressed="${i === now}">${
+      x.v[0] === '#' ? `<span class="mm-dot" style="--c:${x.v}"></span>` : monsterSVG((p) => (p === open.id ? i : get(p)))}<span>${esc(x.t)}</span></button>`).join('');
+    if (focused !== null) optionsEl.querySelector(`[data-opt="${focused}"]`)?.focus();
+  }
+  let raf = 0;
+  const renderSoon = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(renderNow); };
+
+  el.addEventListener('click', async (e) => {
+    const part = e.target.closest('[data-part]');
+    if (part) {
+      open = PARTS.find((p) => p.id === part.dataset.part);
+      el.querySelectorAll('[data-part]').forEach((x) => x.setAttribute('aria-pressed', String(x === part)));
+      renderNow();
+      return;
+    }
+    const opt = e.target.closest('[data-opt]');
+    if (opt) { set(`${b.key}.${open.id}`, +opt.dataset.opt); return; }
+    const act = e.target.closest('[data-m]')?.dataset.m;
+    if (act === 'mix') PARTS.forEach((p) => set(`${b.key}.${p.id}`, Math.floor(Math.random() * p.options.length)));
+    if (act === 'reset') PARTS.forEach((p) => { if (get(p.id) !== undefined) set(`${b.key}.${p.id}`, null); });
+    if (act === 'save') {
+      const c = document.createElement('canvas');
+      c.width = c.height = 1200;
+      await drawSvg(c.getContext('2d'), pic.querySelector('svg').cloneNode(true), 1200, 1200);
+      savePNG(c, 'my-monster.png');
+    }
+  });
+  return { render: renderSoon, renderNow, onField: renderSoon };
+}
+
+const GAMES = { monster: gameMonster, drawguess: gameDrawGuess, charades: gameDrawGuess, tower: gameTower, match: gameMatch, trail: gameTrail };
 
 // ── Public: render a worksheet into a container ─────────────────────
 export function renderWorksheet(host, ws, ctx) {

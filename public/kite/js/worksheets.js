@@ -30,6 +30,7 @@
 //   tower     { key, questions:{cat:[...]} }         game: Jenga-style questions
 //   match     { key, pairs:[{a,b,t}], prompt }        game: memory pairs
 //   charades  { key, deck:[{w,e,k}], prompts }        game: act out a secret card
+//   monster   { key }                                 build a character from parts (monster.js)
 //   trail     { key, cards:{feel,think,do,share}, rest, landing }   game: board game
 // A table column can set its width with `w`.
 
@@ -184,6 +185,50 @@ export const WORKSHEETS = [
           { key: 'sad', label: '😢 I feel sad when…', placeholder: SAY_OR_WRITE },
           { key: 'mad', label: '😠 I feel mad when…', placeholder: SAY_OR_WRITE },
           { key: 'scared', label: '😨 I feel scared when…', placeholder: SAY_OR_WRITE },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'weather-report', cat: 'feelings', emoji: '🌦️', title: { little: 'Feelings Weather', kid: 'Feelings Weather Report', teen: 'Internal Weather Report' },
+    minutes: 10, approach: 'Mindful check-in',
+    intro: {
+      little: 'What’s the weather like inside you today?',
+      kid: 'Feelings are like weather. They come, they change and they move along. What’s your forecast?',
+      teen: 'Moods work a lot like weather: you didn’t cause it, you can’t order it away, and it does change. What’s it like in there right now?',
+    },
+    guide: {
+      why: 'Describing a feeling as weather gives some distance from it, makes room for mixed feelings and carries the idea that feelings pass.',
+      how: 'Give your own weather first. Any weather is fine, more than one is normal, and passing is always okay. Reflect back their words rather than asking them to explain.',
+    },
+    blocks: [
+      { type: 'choice', key: 'sky', multi: true, label: { little: 'Pick your weather. You can pick more than one!', kid: 'What’s the weather like inside? Pick as many as fit.', teen: 'What’s the weather like right now? Pick as many as fit.' }, options: [F('☀️', 'Sunny'), F('⛅', 'A bit cloudy'), F('☁️', 'Gray'), F('🌧️', 'Rainy'), F('⛈️', 'Stormy'), F('💨', 'Windy'), F('🌫️', 'Foggy'), F('❄️', 'Icy'), F('🌈', 'Rainbow')] },
+      { type: 'scale', key: 'strong', label: { little: 'How strong is the weather?', kid: 'How strong is it?', teen: 'How strong is it?' }, min: { little: 1, kid: 0, teen: 0 }, max: { little: 5, kid: 10, teen: 10 }, style: 'dots', ends: ['A little breeze', 'A big storm'] },
+      { type: 'draw', key: 'sky-pic', label: { little: 'Draw your sky', kid: 'Draw your sky', teen: 'Sketch it (optional)' }, bg: 'blank', aspect: 1.6 },
+      { type: 'text', key: 'why', label: { little: 'What made it like that?', kid: 'What might be shaping the forecast?', teen: 'What might be shaping it?' }, lines: 2, placeholder: SAY_OR_WRITE },
+      { type: 'text', key: 'umbrella', label: { little: 'What could be your umbrella?', kid: 'What could be your umbrella? One small thing that would make today easier.', teen: 'One small thing that would make today easier' }, lines: 2, placeholder: SAY_OR_WRITE },
+    ],
+  },
+  {
+    id: 'feelings-monster', cat: 'feelings', emoji: '👾', title: { little: 'Build a Feelings Monster', kid: 'Build a Feelings Monster', teen: 'Build a Feelings Creature' },
+    minutes: 20, approach: 'Externalizing through art and play',
+    intro: {
+      little: 'Make a monster! You’re the boss of how it looks.',
+      kid: 'Build a monster for a feeling, or just because. You decide what it looks like and what it means.',
+      teen: 'Give a feeling a shape. You decide what it looks like and what, if anything, it means.',
+    },
+    guide: {
+      why: 'Turning a feeling into a character makes it something you can look at and talk to together, which is often easier than talking about it directly.',
+      how: 'Let them choose every part and decide what it means. Don’t interpret colors or features for them. On two devices you can each work on different parts. The questions are optional.',
+    },
+    blocks: [
+      { type: 'monster', key: 'm' },
+      { type: 'text', key: 'name', label: { little: 'What’s your monster’s name?', kid: 'My monster’s name', teen: 'What’s it called?' }, lines: 1, placeholder: SAY_OR_WRITE },
+      { type: 'choice', key: 'feels', multi: true, label: { little: 'What does your monster feel?', kid: 'What does it feel?', teen: 'What’s it carrying?' }, options: { little: FEELINGS_LITTLE, kid: FEELINGS, teen: FEELINGS_TEEN } },
+      {
+        type: 'fields', cols: { little: 1, kid: 2, teen: 2 }, items: [
+          { key: 'visits', label: { little: 'When does it come out?', kid: 'When does it show up?', teen: 'When does it show up?' }, placeholder: SAY_OR_WRITE },
+          { key: 'needs', label: { little: 'What makes it feel better?', kid: 'What does it need from us?', teen: 'What does it need?' }, placeholder: SAY_OR_WRITE },
         ],
       },
     ],
@@ -806,6 +851,34 @@ export const WORKSHEETS = [
     ],
   },
   {
+    id: 'reset-station', cat: 'calm', emoji: '🧭', title: { little: 'Reset Station', kid: 'Reset Station', teen: 'Reset Menu' },
+    minutes: 8, approach: 'Grounding and distress tolerance',
+    intro: {
+      little: 'When things feel like too much, we can stop here and reset. Pick what looks nice!',
+      kid: 'Build your own menu of ways to pause when things feel like too much. Try one, then keep it, change it or skip it.',
+      teen: 'A short menu of ways to pause when things feel like too much. Test a few now so you know which ones are yours.',
+    },
+    guide: {
+      why: 'Choosing from several grounding options builds a sense of control, and trying them while calm makes them easier to reach for later.',
+      how: 'Offer each option as a choice. Nobody has to close their eyes, focus on their body or use a particular one. If something feels uncomfortable, stop and pick another. Ask which they’d like to remember, not which they promise to use.',
+    },
+    blocks: [
+      { type: 'scale', key: 'before', label: { little: 'How big does it feel now?', kid: 'How much is it right now?', teen: 'How intense is it right now?' }, min: { little: 1, kid: 0, teen: 0 }, max: { little: 5, kid: 10, teen: 10 }, style: 'dots', ends: ['Calm', 'Too much'] },
+      {
+        type: 'sort', key: 'menu', label: { little: 'Try some. What do you think?', kid: 'Try some out. Which ones are for you?', teen: 'Test them. Which ones are yours?' },
+        items: {
+          little: ['Push the wall with both hands', 'Find three blue things', 'Wiggle like jelly', 'Hug a pillow or a toy', 'Take a sip of water'],
+          kid: ['Push against a wall and count to 10', 'Name five things of one color', 'Hold something soft or smooth', 'Shake out your arms and legs', 'Sip some water slowly', 'Count back from 30 by threes', 'Look at the farthest thing you can see'],
+          teen: ['Press your feet into the floor for ten seconds', 'Name everything you can see in one color', 'Hold something with an interesting texture', 'Walk to another room and back', 'Drink something slowly', 'Count back from 100 by sevens', 'Put on one song and just listen', 'Look at the farthest thing you can see'],
+        },
+        options: [F('⭐', 'Keep'), F('🔧', 'Change it'), F('👋', 'Skip')],
+      },
+      { type: 'text', key: 'own', label: { little: 'Your own idea', kid: 'One of my own', teen: 'One of your own' }, lines: 1, placeholder: SAY_OR_WRITE },
+      { type: 'scale', key: 'after', label: { little: 'How big does it feel now?', kid: 'How much is it after trying a few?', teen: 'How intense is it after trying a few?' }, min: { little: 1, kid: 0, teen: 0 }, max: { little: 5, kid: 10, teen: 10 }, style: 'dots', ends: ['Calm', 'Too much'] },
+      { type: 'text', key: 'where', label: { little: 'Where will your reset station be?', kid: 'Where could my reset station be?', teen: 'Where and when could you use this without anyone noticing?' }, lines: 1, placeholder: SAY_OR_WRITE },
+    ],
+  },
+  {
     id: 'safe-place', cat: 'calm', emoji: '🏝️', title: { little: 'My Safe Place', kid: 'My Safe Place', teen: 'My Calm Place' },
     minutes: 15, approach: 'Calm-place imagery',
     intro: { little: 'Think of a place where you feel safe and happy. Draw it!', kid: 'Imagine a place where you feel safe and calm. It can be real or made up.', teen: 'Picture somewhere you feel calm and safe, real or imagined. The more detail, the easier it is to go back.' },
@@ -1158,6 +1231,31 @@ export const WORKSHEETS = [
           teen: 'You didn’t cause this and it isn’t your job to manage it. You don’t have to pick a side.',
         },
       },
+    ],
+  },
+  {
+    id: 'story-bridge', cat: 'changes', emoji: '🌉', title: 'The Story Bridge',
+    minutes: 20, approach: 'Narrative therapy',
+    intro: {
+      little: 'Let’s make up a story! Someone has to cross a bridge to somewhere new.',
+      kid: 'Make up a character who’s going through a change, and tell the story of what helps them across. You’re the storyteller.',
+      teen: 'Write a character who’s in the middle of a change. What gets them across? It can be about you, or not at all.',
+    },
+    guide: {
+      why: 'A made-up character gives enough distance to explore change, strengths and hopes safely.',
+      how: 'Let them choose the character and the change. Wonder aloud about what the character knows, who could help and what they’d like next. Don’t point out links to real life; let them decide whether there are any.',
+    },
+    blocks: [
+      {
+        type: 'fields', cols: { little: 1, kid: 2, teen: 2 }, items: [
+          { key: 'who', label: { little: 'Who is in our story?', kid: 'My character is', teen: 'The character' }, placeholder: SAY_OR_WRITE },
+          { key: 'change', label: { little: 'What’s different or new for them?', kid: 'The change they’re facing', teen: 'What’s changing for them' }, placeholder: SAY_OR_WRITE },
+        ],
+      },
+      { type: 'draw', key: 'bridge', label: { little: 'Draw them crossing the bridge', kid: 'Draw their journey across', teen: 'Sketch or label the crossing (optional)' }, bg: 'bridge', aspect: 1.6 },
+      { type: 'checklist', key: 'pack', label: { little: 'What do they bring?', kid: 'What helps them across?', teen: 'What do they have going for them?' }, cols: 2, own: 2, items: [F('🧑‍🤝‍🧑', 'A friend'), F('🦁', 'Being brave'), F('🗺️', 'A plan'), F('😂', 'Being funny'), F('🐢', 'Taking it slow'), F('💡', 'Good ideas'), F('🧸', 'Something from home'), F('🙋', 'Asking for help')] },
+      { type: 'text', key: 'hard', label: { little: 'What’s the tricky part?', kid: 'The hardest part of the bridge', teen: 'The hardest part, and what they do there' }, lines: 2, placeholder: SAY_OR_WRITE },
+      { type: 'text', key: 'next', label: { little: 'What’s on the other side?', kid: 'What’s in the next chapter?', teen: 'What’s one possible next chapter?' }, lines: 3, placeholder: SAY_OR_WRITE },
     ],
   },
   {
@@ -1572,12 +1670,12 @@ export const WORKSHEETS = [
     ],
   },
   {
-    id: 'free-draw', cat: 'play', emoji: '🎨', title: 'Free Draw Board',
+    id: 'free-draw', cat: 'play', emoji: '🎨', title: 'Creative Drawing Studio',
     minutes: 'Any length', approach: 'Open play',
-    intro: 'Draw anything you like.',
+    intro: 'Make anything you like. There’s no right picture.',
     guide: {
       why: 'An open board for whatever the session needs.',
-      how: 'Tic-tac-toe, hangman, a family map, a timeline, or doodling while you talk.',
+      how: 'Offer colors, shapes, stickers and the fill bucket without suggesting what to make. Ask before commenting on what it might mean. It also works for tic-tac-toe, a family map, a timeline, or doodling while you talk.',
     },
     blocks: [
       { type: 'draw', key: 'board', label: 'Drawing board', bg: 'blank', aspect: 1.25 },
@@ -1628,7 +1726,7 @@ export function sheetFor(ws, band) {
   const b = bestBand(w, band);
   const k = `${w.id}|${b}`;
   if (!cache.has(k)) {
-    const { bands, ...rest } = w;
+    const { bands: _bands, ...rest } = w;
     cache.set(k, { ...resolve(rest, b), bands: bandsOf(w), band: b });
   }
   return cache.get(k);

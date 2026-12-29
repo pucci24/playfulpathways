@@ -5,6 +5,7 @@ import { HostSession, GuestSession, normalizeCode, formatCode, checkConnection, 
 import { renderWorksheet, esc, speakButton, speak } from './widgets.js';
 import { progressHTML, noteCard, longDay, stampOf } from './progress.js';
 import { kiteMark, kiteHero } from './art.js';
+import { LIBRARY_URL } from './config.js';
 
 const $app = document.getElementById('app');
 const $layer = document.getElementById('layer');
@@ -192,7 +193,7 @@ function topbar(crumbs = [], { live = false } = {}) {
     <a class="brand" href="#/" aria-label="Kite home">${kiteMark(30)}<span>Kite</span></a>
     <nav class="crumbs" aria-label="Breadcrumb">${crumbs.map((c, i) => `<span class="crumb-sep" aria-hidden="true">/</span>${
       c.href && i < crumbs.length - 1 ? `<a href="${c.href}">${c.label}</a>` : `<span aria-current="page">${c.label}</span>`}`).join('')}</nav>
-    <div class="top-right"><div data-live>${liveControl()}</div>
+    <div class="top-right">${LIBRARY_URL ? `<a class="lib-link" href="${LIBRARY_URL}">Library</a>` : ''}<div data-live>${liveControl()}</div>
       <a class="icon-btn" href="#/settings" aria-label="Settings" title="Settings">${GEAR}</a></div>
   </header>`;
 }
@@ -229,6 +230,8 @@ function route() {
   if (!(p[0] === 'kid' && byId[p[2]])) setChildView(false);
   if (p[0] === 'join') return renderJoin();
   if (p[0] === 'kids') return renderKids();
+  if (p[0] === 'open' && byId[p[1]]) return renderOpen(byId[p[1]]);
+  if (p[0] === 'try' && byId[p[1]]) return renderTry(byId[p[1]], p[2]);
   if (p[0] === 'settings') return renderSettings();
   if (p[0] === 'kid' && p[1]) {
     const c = store.client(p[1]);
@@ -264,6 +267,7 @@ function renderHome() {
         <a class="btn big primary" href="#/kids">Open my worksheets</a>
         <a class="btn big" href="#/join">Join with a code</a>
       </div>
+      ${LIBRARY_URL ? `<p class="home-lib"><a href="${LIBRARY_URL}">Browse the activity library</a></p>` : ''}
       <p class="fine">${WORKSHEETS.length} worksheets and games for ages 4 to 17, adapted from CBT, DBT, play therapy and mindfulness. Children’s work is saved in this browser and never uploaded.</p>
     </section>
   </main>`;
@@ -272,12 +276,12 @@ function renderHome() {
 const bandOf = (c) => (c?.band && bandById[c.band] ? c.band : 'kid');
 const bandLabel = (id) => `${bandById[id].name}, ${bandById[id].ages}`;
 
-function nametag(c, i) {
+function nametag(c, i, href = `#/kid/${c.id}`) {
   const prog = Object.values(c.progress || {});
   const done = prog.filter((s) => s === 'done').length;
   const going = prog.filter((s) => s === 'started').length;
   const meta = done || going ? `${done} done, ${going} in progress` : 'No worksheets yet';
-  return `<a class="nametag" href="#/kid/${c.id}" style="--tag:${TAG_COLORS[i % TAG_COLORS.length]};--r:${rot(c.id)}deg">
+  return `<a class="nametag" href="${href}" style="--tag:${TAG_COLORS[i % TAG_COLORS.length]};--r:${rot(c.id)}deg">
     <span class="nt-hello">Hello, my name is</span>
     <span class="nt-body"><span class="nt-avatar" aria-hidden="true">${esc(c.avatar)}</span><span class="nt-name">${esc(c.name)}</span></span>
     <span class="nt-meta">${esc(bandLabel(bandOf(c)))}<br>${meta}</span></a>`;
@@ -309,7 +313,43 @@ function backupNote() {
     <button type="button" class="btn small on-felt" data-export-all>Download backup</button></p>`;
 }
 
-function childDialog(existing) {
+// Where the library's links land: one activity, and a choice of who it's for.
+function renderOpen(w) {
+  setView(null); setHostView(null);
+  const s = sheetFor(w, bestBand(w, 'kid'));
+  setTitle(s.title);
+  $app.innerHTML = topbar([{ label: esc(s.title) }]) + `<main class="wrap">
+    <div class="page-head open-head"><span class="open-emoji" aria-hidden="true">${s.emoji}</span>
+      <div><h1>${esc(s.title)}</h1><p>${esc(s.intro)}</p></div></div>
+    <h2 class="open-q">Who’s doing this one?</h2>
+    <div class="tags">
+      ${store.clients.map((c, i) => nametag(c, i, `#/kid/${c.id}/${w.id}`)).join('')}
+      <button class="nametag add" type="button" data-add="${w.id}"><span class="plus" aria-hidden="true">+</span>Add a child</button>
+    </div>
+    <p class="open-try"><a class="btn" href="#/try/${w.id}">Just look around</a> <span>Opens it without a name. Nothing is saved.</span></p>
+  </main>`;
+}
+
+// The same worksheet with nothing kept: closing or leaving it throws the work away.
+function renderTry(w, band) {
+  setHostView(null);
+  const sheet = sheetFor(w, bestBand(w, bandById[band] ? band : 'kid'));
+  setTitle(sheet.title);
+  $app.innerHTML = topbar([{ label: esc(sheet.title) }]) + `
+  <main class="desk">
+    <article class="paper sheet" data-age="${sheet.band}" style="--cat:${catById[w.cat].color}">
+      <p class="past-note">You’re looking around. Nothing here is saved. <a href="#/open/${w.id}">Use it with a child</a></p>
+      ${sheetHead(sheet)}
+      <div class="blocks"></div>
+      <footer class="sheet-foot"><a class="btn primary" href="#/open/${w.id}">Use it with a child</a>
+        <button type="button" class="btn" data-print>Print a blank or filled copy</button></footer>
+    </article>
+    ${guideNote(sheet, null, w)}
+  </main>`;
+  mountSheet(sheet, { fields: {}, strokes: {}, status: 'new', updated: 0 }, { trial: true });
+}
+
+function childDialog(existing, thenOpen = '') {
   const pick = existing?.avatar || KID_AVATARS[Math.floor(Math.random() * KID_AVATARS.length)];
   const band = bandOf(existing);
   modal(`<h2>${existing ? `Edit ${esc(existing.name)}` : 'Add a child'}</h2>
@@ -340,7 +380,7 @@ function childDialog(existing) {
       if (existing) { await store.updateClient(existing.id, { name, avatar, band: chosen }); route(); } else {
         const c = await store.addClient({ name, avatar });
         await store.updateClient(c.id, { band: chosen });
-        go(`#/kid/${c.id}`);
+        go(`#/kid/${c.id}${thenOpen ? `/${thenOpen}` : ''}`);
       }
     });
     box.querySelector('[data-delchild]')?.addEventListener('click', async () => {
@@ -605,7 +645,7 @@ function guideNote(s, c, w, ts) {
     </dl>
     <p><strong>Why it helps.</strong> ${esc(s.guide.why)}</p>
     <p><strong>How to use it.</strong> ${esc(s.guide.how)}</p>
-    ${copiesHTML(c, w, ts)}
+    ${c ? copiesHTML(c, w, ts) : ''}
   </details></aside>`;
 }
 
@@ -861,6 +901,7 @@ function applyOp(op, source, fromToken = null) {
     if (first) updateStatusUI();
     savedNote('Saving…');
   }
+  if (v.trial) return true;
   if (source === 'local') transmit(op);
   else if (S.role === 'host') S.session.broadcast(op, fromToken);
   return true;
@@ -1560,7 +1601,7 @@ function bindGlobal() {
     const t = e.target.closest('button, a');
     if (!t) return;
     if (t.matches('.sheet-head [data-say]')) { speak(t.dataset.say); return; }
-    if (t.matches('[data-add]')) return childDialog(null);
+    if (t.matches('[data-add]')) return childDialog(null, byId[t.dataset.add] ? t.dataset.add : '');
     if (t.matches('[data-edit]')) return childDialog(store.client(S.hostView?.cid));
     if (t.matches('[data-export]')) {
       const c = store.client(S.hostView?.cid);
@@ -1636,6 +1677,7 @@ function bindGlobal() {
       return;
     }
     if (t.matches('[data-print]')) { window.print(); return; }
+    if (t.matches('[data-band]') && S.view?.trial) { go(`#/try/${S.view.wsId}/${t.dataset.band}`); return; }
     if (t.matches('[data-band]') && S.view?.cid && !S.view.past) {
       const rec = S.view.rec;
       rec.band = t.dataset.band;

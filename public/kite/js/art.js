@@ -120,6 +120,13 @@ const BG = {
     ${label(500, 110, 'What fills it', 30)}
     ${label(930, 620, 'Taps', 28, 'end')}`,
 
+  bridge: () => `
+    <g fill="none" stroke="#7C86A6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 330h190l30 60v220H20zM980 330H790l-30 60v220h220z"/>
+      <path d="M210 330q290-190 580 0M210 330q290-60 580 0"/>
+      <path d="M285 290v24M370 254v36M455 238v42M545 238v42M630 254v36M715 290v24"/>
+      <path d="M270 560q40-22 80 0t80 0 80 0 80 0 80 0 60 0"/></g>
+    <g font-family="Baloo 2, sans-serif" font-weight="700" font-size="30" fill="#4A5578" text-anchor="middle"><text x="120" y="300">Now</text><text x="500" y="150">What helps</text><text x="880" y="300">Next</text></g>`,
   venn: () => `
     <circle cx="395" cy="312" r="235" fill="#FDECEC" fill-opacity=".85" stroke="${LINE}" stroke-width="6"/>
     <circle cx="605" cy="312" r="235" fill="#E7F0FB" fill-opacity=".7" stroke="${LINE}" stroke-width="6"/>

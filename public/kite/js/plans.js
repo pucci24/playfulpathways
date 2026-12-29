@@ -59,7 +59,7 @@ export const TRACKS = [
     sessions: [
       { title: 'Getting started and feeling safe', goal: 'Build rapport and a calm place to come back to.', items: ['all-about-me', 'safe-place'], home: 'Visit the calm place in your imagination once a day.' },
       { title: 'All the feelings', goal: 'Show that mixed feelings are normal and welcome.', items: [{ little: 'feelings-heart', kid: 'feelings-heart', teen: 'feelings-check-in' }, 'body-map'], home: 'Notice one feeling each day.' },
-      { title: 'What’s changing', goal: 'Sort what’s changing from what’s staying the same.', items: ['big-changes', { little: 'worry-monster', kid: 'circles-of-control', teen: 'circles-of-control' }], home: 'Ask one of your questions with a grown-up.' },
+      { title: 'What’s changing', goal: 'Sort what’s changing from what’s staying the same.', items: ['big-changes', 'story-bridge', { little: 'worry-monster', kid: 'circles-of-control', teen: 'circles-of-control' }], home: 'Ask one of your questions with a grown-up.' },
       { title: 'Remembering', goal: 'Keep memories close and find ways to stay connected.', items: ['remembering', { little: 'squiggle-game', kid: 'squiggle-game', teen: 'stress-bucket' }], home: 'Try one way of remembering from the list.' },
       { title: 'My support team', goal: 'Name who helps and what helps.', items: [{ little: 'helping-hand', kid: 'helping-hand', teen: 'coping-toolbox' }, { little: 'coping-toolbox', kid: 'strengths-shield', teen: 'three-good-things' }], home: 'Reach out to someone on your support team.' },
     ],

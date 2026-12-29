@@ -14,3 +14,6 @@ export const METERED_API_KEY = 'a65a5ba0f42c8bb3344ebfaac84d32ef7771';
 
 // Any other relay servers, in RTCPeerConnection iceServers format.
 export const EXTRA_ICE_SERVERS = [];
+
+// Where Kite sits inside the Playful Pathways site. Leave empty to run Kite by itself.
+export const LIBRARY_URL = '../#library';

@@ -1,4 +1,6 @@
-# Kite: therapy worksheets for kids
+# Kite: the session room
+
+> Kite is part of [Playful Pathways](../../README.md) and is served at `/kite/`. It can still run by itself: set `LIBRARY_URL` to an empty string in `js/config.js`.
 
 Kite is a set of interactive worksheets that a therapist (or parent) and a child fill in together. You can type, draw and check boxes side by side on one screen, or live on two devices.
 
@@ -6,28 +8,28 @@ It's a static site with no build step and no server, so it runs on GitHub Pages 
 
 ## What's inside
 
-**55 worksheets and games in 11 topics, for ages 4 to 17.** Each one is an original digital version of a widely used child or teen therapy technique. Every worksheet has a "For the grown-up" note covering the approach, ages, time, why it helps and how to use it.
+**59 worksheets and games in 11 topics, for ages 4 to 17.** Each one is an original digital version of a widely used child or teen therapy technique. Every worksheet has a "For the grown-up" note covering the approach, ages, time, why it helps and how to use it.
 
 | Topic | Worksheets |
 | --- | --- |
 | Getting to know you | All About Me, If My Family Were Animals (family play genogram) |
-| Feelings and mood | Feelings Check-In (thermometer), Feelings Faces, Where Do I Feel It? (body map), My Feelings Heart, Mood Week, Activity and Mood Planner (behavioral activation) |
+| Feelings and mood | Feelings Check-In (thermometer), Feelings Faces, Feelings Weather Report, Build a Feelings Monster, Where Do I Feel It? (body map), My Feelings Heart, Mood Week, Activity and Mood Planner (behavioral activation) |
 | Thoughts | Thoughts, Feelings, Actions (CBT triangle), Thought Detective / Thought Record, Helpful or Unhelpful? (self-talk sort), Problem Solver |
 | Worries and bravery | Worry Monster / Talking Back to Worry, How Big Is My Problem?, Circles of Control, Brave Ladder (graded exposure), The Worry Jar / Worry Time (worry postponement) |
 | Anger and big feelings | The Anger Iceberg, My Anger Volcano, Turtle Time (turtle technique), Stop, Think, Go (impulse control), Wise Mind and Opposite Action (DBT) |
-| Calm and coping | My Stress Bucket, Coping Toolbox, Coping Skills Bingo, 5-4-3-2-1 Senses, Balloon / Paced Breathing, Squeeze and Let Go (guided muscle relaxation), My Safe Place, Bedtime Plan / Sleep Reset, What My Body Likes (sensory preferences), My Routine Chart |
+| Calm and coping | My Stress Bucket, Coping Toolbox, Coping Skills Bingo, 5-4-3-2-1 Senses, Balloon / Paced Breathing, Squeeze and Let Go (guided muscle relaxation), My Safe Place, Reset Station (grounding menu), Bedtime Plan / Sleep Reset, What My Body Likes (sensory preferences), My Routine Chart |
 | Friends and relationships | Being a Good Friend / Green Flags, Red Flags, I-Messages, My Space Bubble / My Boundaries, DEAR MAN (DBT interpersonal effectiveness) |
-| Changes and loss | Changes in My Life, My Two Homes, Remembering Someone Special (grief) |
+| Changes and loss | Changes in My Life, My Two Homes, The Story Bridge (narrative), Remembering Someone Special (grief) |
 | Safety and support | My Helping Hand, My Safety Plan (teens, Stanley-Brown structure, with 988 info) |
 | Strengths and values | Strengths Shield, Three Good Things, The Magic Wand (solution-focused), Be a Friend to Me (self-compassion), My Goal Mountain, Values Compass (ACT) |
-| Play | **Kite Trail** (cooperative board game), **Feelings Charades**, **Draw & Guess** (Pictionary-style), **Talk Tower** (Jenga-style questions), **Feelings Match** (memory), Squiggle Game (Winnicott), Free Draw Board |
+| Play | **Kite Trail** (cooperative board game), **Feelings Charades**, **Draw & Guess** (Pictionary-style), **Talk Tower** (Jenga-style questions), **Feelings Match** (memory), Squiggle Game (Winnicott), Creative Drawing Studio |
 
 **Ways to answer:**
 - Ruled writing lines and checkboxes with write-in options
 - Emoji choice cards and statement sorting (helpful or unhelpful, green flag or red flag)
 - Bingo cards, a feelings thermometer and 0–10 scales
 - Tables, including a fear ladder, and a mood-week grid
-- Drawing canvases with crayons, three brush sizes, a fill bucket, an eraser, stickers, skin and hair colors, undo and redo (clearing can be undone too), plus traced templates such as a body outline, iceberg, volcano, traffic light, worry jar, two houses and space circles.
+- Drawing canvases with crayons, three brush sizes, a fill bucket, an eraser, shapes, stickers, skin and hair colors or any custom color, picture download, undo and redo (clearing can be undone too), plus traced templates such as a body outline, iceberg, volcano, traffic light, worry jar, two houses and space circles.
 - Guided steps with a timer, and a breathing balloon with two patterns.
 
 ### Age groups
@@ -59,6 +61,7 @@ The games sync live like everything else, and each one has age-specific cards an
   - The tower leans when it's close to tipping. When it falls, the card explains which row gave way.
 - **Kite Trail:** roll and fly along a 28-space trail of feelings, thoughts, things to try and get-to-know-you questions. It's cooperative: the game ends when every kite lands.
 - **Feelings Charades:** act out a secret card; only the actor sees it.
+- **Feelings Monster:** build a character from 13 parts. Two people can work on different parts at once, and it downloads as a picture.
 - **Feelings Match:**
   - Little kids match faces to faces.
   - Kids match faces to feeling words.
@@ -80,6 +83,11 @@ The tracks follow the usual arc of child and teen therapy, and the order used by
 - **Start a fresh copy** keeps the filled-in worksheet with its date and gives you an empty one, so check-ins and ratings can be repeated. Past copies open from the grown-up note or the progress page, and can't be changed.
 - **Progress and notes** charts each rating over time (including before and after), and shows mood weeks, the feelings named most and all work by date.
 - **Private notes** are dated notes only the grown-up sees. They're never sent in a live session. They're stored in the browser without a password, so they aren't a replacement for clinical records.
+
+### Opening one activity from a link
+
+- `#/open/<activity id>` asks which child it's for, then opens it. The library uses this.
+- `#/try/<activity id>` opens it with nothing saved, for a quick look.
 
 ### Finding things and handing over the screen
 
@@ -128,20 +136,17 @@ After the first visit, Kite opens without internet (live sessions still need it)
 - Use first names or nicknames.
 - **This is not a HIPAA-compliant records system.** Check your organization's requirements before using it with client information, and keep backups somewhere appropriate.
 
-## Deploy on GitHub Pages
+## Running and publishing
 
-0. After any change, run `node tools/stamp.mjs`. It writes the new version into `index.html` and `sw.js`; without it, browsers keep the old copy.
-1. Push these files to a GitHub repository.
-2. Go to **Settings → Pages**, set **Source** to *Deploy from a branch*, choose `main` and `/ (root)`, then save.
-3. The site appears at `https://<your-username>.github.io/<repo-name>/` within a minute or two.
+The main project's `npm run dev` and `npm run build` include Kite and update its version by themselves (`node tools/stamp.mjs`, which writes the version into `index.html` and `sw.js`; without it, browsers keep the old copy).
 
-To run it locally, serve the folder with any static server, for example `python3 -m http.server`, and open `http://localhost:8000`. Opening `index.html` directly from disk won't work, because browsers block ES modules on `file://`.
+To run Kite on its own, serve this folder with any static server, for example `python3 -m http.server`, and open `http://localhost:8000`. Opening `index.html` directly from disk won't work, because browsers block ES modules on `file://`.
 
 For testing without a network, add `?transport=local` to the URL. Two tabs in the same browser can then hold a live session over `BroadcastChannel`.
 
 ## Adding a worksheet
 
-Worksheets are plain data in [`js/worksheets.js`](js/worksheets.js). Add an object to `WORKSHEETS`:
+Worksheets are plain data in [`js/worksheets.js`](js/worksheets.js). Add an object to `WORKSHEETS`, and its goals and modalities to `tools/build-catalog.mjs` in the main project so it shows up in the library:
 
 ```js
 {
@@ -157,9 +162,9 @@ Worksheets are plain data in [`js/worksheets.js`](js/worksheets.js). Add an obje
 }
 ```
 
-Block types: `prompt`, `heading`, `callout`, `text`, `fields`, `list`, `checklist`, `choice`, `sort`, `bingo`, `scale`, `draw`, `table`, `row`, `moodweek`, `breathe`, `guided`, `figure`, and the games `drawguess`, `charades`, `tower`, `match` and `trail`.
+Block types: `prompt`, `heading`, `callout`, `text`, `fields`, `list`, `checklist`, `choice`, `sort`, `bingo`, `scale`, `draw`, `table`, `row`, `moodweek`, `breathe`, `guided`, `figure`, and the games `drawguess`, `charades`, `tower`, `match`, `trail` and `monster`.
 
-Any value can be written per age group, as `{ little: …, kid: …, teen: … }`. Add `bands: ['teen']` to a block or worksheet to offer it only to those age groups. The options for each are listed at the top of `worksheets.js`. Drawing backgrounds are in [`js/art.js`](js/art.js): `blank`, `dots`, `body`, `iceberg`, `volcano`, `heart`, `hand`, `circles`, `shield`, `faces`, `bucket`, `venn`, `stoplight`, `jar`, `rings` and `houses`.
+Any value can be written per age group, as `{ little: …, kid: …, teen: … }`. Add `bands: ['teen']` to a block or worksheet to offer it only to those age groups. The options for each are listed at the top of `worksheets.js`. Drawing backgrounds are in [`js/art.js`](js/art.js): `blank`, `dots`, `body`, `iceberg`, `volcano`, `heart`, `hand`, `circles`, `shield`, `faces`, `bucket`, `venn`, `stoplight`, `jar`, `rings`, `bridge` and `houses`.
 
 Keys must be unique within a worksheet. Saved answers are stored by key, so if you rename a key, existing answers for that question won't show up.
 
@@ -172,10 +177,11 @@ js/app.js           Screens, routing, saving, live-session glue
 js/widgets.js       Renders worksheet blocks; drawing canvas
 js/worksheets.js    The worksheet library and age-group handling
 js/plans.js         Session plan tracks
+js/monster.js       Feelings Monster parts and artwork
 js/fill.js          Fill bucket: finds the area to color, closing small gaps
 js/progress.js      Progress charts, past work and private notes
 js/live.js          Room codes, PeerJS / BroadcastChannel transports, host and guest sessions, connection check
-js/config.js        Metered relay (TURN) settings for live sessions
+js/config.js        Link to the library, and relay (TURN) settings for live sessions
 js/store.js         IndexedDB storage, backup and restore
 js/art.js           SVG drawing templates and the Kite mark
 sw.js               Offline copy and updates
