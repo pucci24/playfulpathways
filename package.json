@@ -1,10 +1,13 @@
 {
-  "name": "therapeutic-game-library",
+  "name": "playful-pathways",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "catalog": "node public/kite/tools/stamp.mjs && node tools/build-catalog.mjs",
+    "predev": "npm run catalog",
     "dev": "vite",
+    "prebuild": "npm run catalog",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"

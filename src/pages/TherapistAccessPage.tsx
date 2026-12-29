@@ -181,7 +181,11 @@ export default function TherapistAccessPage({
 
         {!isSupabaseConfigured && (
           <div className="auth-form-message auth-form-error" role="alert">
-            {supabaseConfigurationError}
+            {import.meta.env.DEV
+              ? supabaseConfigurationError
+              : 'Accounts aren’t switched on for this site yet.'}{' '}
+            You don’t need one to use the activities or run a session.{' '}
+            <a href="#library">Go to the library</a>
           </div>
         )}
         {params.get('confirmed') === '1' && mode === 'login' && (
@@ -298,7 +302,7 @@ export default function TherapistAccessPage({
             )}
           </div>
         )}
-        <SupabaseConnectionCheck />
+        {import.meta.env.DEV && <SupabaseConnectionCheck />}
       </div>
     </section>
   )

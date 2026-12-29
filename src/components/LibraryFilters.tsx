@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  AGE_GROUPS,
-  GAME_CATEGORIES,
   THERAPEUTIC_GOALS,
   THERAPEUTIC_MODALITIES,
   type AgeGroup,
@@ -12,6 +10,9 @@ import {
 import type { LibraryFiltersState } from '../types/filters'
 
 interface LibraryFiltersProps {
+  /** Only offer choices that something in the library matches. */
+  categories: GameCategory[]
+  ageGroups: AgeGroup[]
   filters: LibraryFiltersState
   onChange: (filters: LibraryFiltersState) => void
   onClear: () => void
@@ -181,10 +182,13 @@ function SelectFilter<T extends string>({
 }
 
 export default function LibraryFilters({
+  categories,
+  ageGroups,
   filters,
   onChange,
   onClear,
 }: LibraryFiltersProps) {
+  const [open, setOpen] = useState(false) // phones only; it's always open on wider screens
   const activeCount =
     Number(Boolean(filters.category)) +
     filters.modalities.length +
@@ -196,7 +200,10 @@ export default function LibraryFilters({
     Number(Boolean(filters.playMode))
 
   return (
-    <aside aria-label="Filter games" className="library-sidebar">
+    <aside aria-label="Filter games" className={`library-sidebar${open ? ' is-open' : ''}`}>
+      <button aria-expanded={open} className="filter-toggle" onClick={() => setOpen(!open)} type="button">
+        Filters{activeCount > 0 ? ` (${activeCount})` : ''}
+      </button>
       <div className="filter-heading-row">
         <h2>Filters</h2>
         {activeCount > 0 && (
@@ -219,11 +226,11 @@ export default function LibraryFilters({
       <div className="filter-selects">
         <SelectFilter<GameCategory | ''>
           id="filter-category"
-          label="Game category"
+          label="Topic"
           onChange={(category) => onChange({ ...filters, category })}
           options={[
-            { value: '', label: 'All categories' },
-            ...GAME_CATEGORIES.map((category) => ({
+            { value: '', label: 'All topics' },
+            ...categories.map((category) => ({
               value: category,
               label: category,
             })),
@@ -251,7 +258,7 @@ export default function LibraryFilters({
             ageGroups: toggleSelection(filters.ageGroups, value, checked),
           })
         }
-        options={AGE_GROUPS}
+        options={ageGroups}
         selected={filters.ageGroups}
         title="Age group"
       />
@@ -270,7 +277,7 @@ export default function LibraryFilters({
         />
         <SelectFilter
           id="filter-duration"
-          label="Game duration"
+          label="Time"
           onChange={(duration) => onChange({ ...filters, duration })}
           options={[
             { value: '', label: 'Any duration' },

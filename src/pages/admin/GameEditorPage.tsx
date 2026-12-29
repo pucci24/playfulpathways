@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from 'react'
+import { builtInGames } from '../../data/games'
 import {
   AGE_GROUPS,
   DIFFICULTY_LEVELS,
   GAME_CATEGORIES,
   GAME_FORMATS,
   PLAY_MODES,
-  PREVIEW_TYPES,
   THERAPEUTIC_GOALS,
   THERAPEUTIC_MODALITIES,
   type AgeGroup,
@@ -13,13 +13,16 @@ import {
   type GameFormat,
   type GameCategory,
   type PlayMode,
-  type PreviewType,
   type TherapeuticGame,
   type TherapeuticGoal,
   type TherapeuticModality,
 } from '../../types/game'
 
+/** Everything a library record can open: Kite's activities and Emotion Explorer. */
+const OPENABLE = builtInGames.map((game) => ({ id: game.id, title: game.title }))
+
 interface GameFormValues {
+  opens: string
   category: GameCategory
   title: string
   shortDescription: string
@@ -33,15 +36,14 @@ interface GameFormValues {
   playMode: PlayMode
   therapistInstructions: string
   clientInstructions: string
-  thumbnailLabel: string
   activityContent: string
-  previewType: PreviewType
   skills: string
 }
 
 function formValues(game?: TherapeuticGame): GameFormValues {
   if (!game) {
     return {
+      opens: '',
       category: 'Therapeutic Activities',
       title: '',
       shortDescription: '',
@@ -55,14 +57,13 @@ function formValues(game?: TherapeuticGame): GameFormValues {
       playMode: 'Therapist-guided',
       therapistInstructions: '',
       clientInstructions: '',
-      thumbnailLabel: '',
       activityContent: '',
-      previewType: 'weather-check-in',
       skills: '',
     }
   }
 
   return {
+    opens: game.kiteId ?? (game.experience === 'emotion-explorer' ? 'emotion-explorer' : game.experience === 'drawing-studio' ? 'free-draw' : game.experience ?? ''),
     category: game.category ?? 'Therapeutic Activities',
     title: game.title,
     shortDescription: game.shortDescription,
@@ -76,9 +77,7 @@ function formValues(game?: TherapeuticGame): GameFormValues {
     playMode: game.playMode,
     therapistInstructions: game.therapistInstructions.join('\n'),
     clientInstructions: game.clientInstructions,
-    thumbnailLabel: game.thumbnailLabel,
     activityContent: game.activityContent,
-    previewType: game.previewType,
     skills: game.skills.join(', '),
   }
 }
@@ -160,6 +159,7 @@ export default function GameEditorPage({
     event.preventDefault()
     const newErrors: string[] = []
     if (!values.title.trim()) newErrors.push('Enter a game title.')
+    if (!values.opens) newErrors.push('Choose the activity it opens.')
     if (!values.shortDescription.trim()) {
       newErrors.push('Enter a short description.')
     }
@@ -187,9 +187,6 @@ export default function GameEditorPage({
     if (!values.clientInstructions.trim()) {
       newErrors.push('Add client instructions.')
     }
-    if (!values.thumbnailLabel.trim()) {
-      newErrors.push('Describe the thumbnail placeholder.')
-    }
     if (!values.activityContent.trim()) {
       newErrors.push('Add the game content or interactive activity.')
     }
@@ -199,7 +196,9 @@ export default function GameEditorPage({
     }
 
     const now = new Date().toISOString()
+    const source = builtInGames.find((item) => item.id === values.opens)
     const game: TherapeuticGame = {
+      ...existingGame,
       id:
         existingGame?.id ??
         `${slugify(values.title) || 'new-game'}-${Date.now().toString(36)}`,
@@ -216,11 +215,17 @@ export default function GameEditorPage({
       skills: parseLines(values.skills),
       therapistInstructions: parseLines(values.therapistInstructions),
       clientInstructions: values.clientInstructions.trim(),
-      thumbnailLabel: values.thumbnailLabel.trim(),
+      thumbnailLabel: values.title.trim(),
       activityContent: values.activityContent.trim(),
-      previewType: values.previewType,
+      previewType: existingGame?.previewType ?? 'creative-drawing',
       category: values.category,
-      experience: existingGame?.experience,
+      experience: source?.experience,
+      kiteId: source?.kiteId,
+      kind: source?.kind,
+      emoji: source?.emoji,
+      accent: source?.accent,
+      contents: source?.contents,
+      approach: existingGame?.approach ?? source?.approach,
       status: 'draft',
       createdAt: existingGame?.createdAt ?? now,
       lastUpdated: now,
@@ -245,7 +250,7 @@ export default function GameEditorPage({
       </div>
 
       <div className="admin-editor-notice" role="note">
-        <strong>Prototype record.</strong> Changes are saved in this browser
+        <strong>Local only.</strong> Changes are saved in this browser
         only. Saving creates or returns the game to Draft; it will not publish
         to therapists.
       </div>
@@ -319,7 +324,20 @@ export default function GameEditorPage({
               />
             </label>
             <label className="admin-field">
-              <span>Game category *</span>
+              <span>Activity it opens *</span>
+              <select
+                onChange={(event) => setValues({ ...values, opens: event.currentTarget.value })}
+                required
+                value={values.opens}
+              >
+                <option value="">Choose one</option>
+                {OPENABLE.map((item) => (
+                  <option key={item.id} value={item.id}>{item.title}</option>
+                ))}
+              </select>
+            </label>
+            <label className="admin-field">
+              <span>Topic *</span>
               <select
                 onChange={(event) => {
                   const category = GAME_CATEGORIES.find(
@@ -520,61 +538,6 @@ export default function GameEditorPage({
               />
               <small>Separate keywords with commas or new lines.</small>
             </label>
-          </div>
-        </section>
-
-        <section className="admin-form-section">
-          <div className="admin-form-section-heading">
-            <span>04</span>
-            <div>
-              <h2>Visual preview</h2>
-              <p>Choose an illustration style and add an image description.</p>
-            </div>
-          </div>
-          <div className="admin-form-grid">
-            <label className="admin-field">
-              <span>Thumbnail illustration *</span>
-              <select
-                onChange={(event) => {
-                  const previewType = PREVIEW_TYPES.find(
-                    (item) => item === event.currentTarget.value,
-                  )
-                  if (previewType) setValues({ ...values, previewType })
-                }}
-                value={values.previewType}
-              >
-                {PREVIEW_TYPES.map((previewType) => (
-                  <option key={previewType} value={previewType}>
-                    {previewType === 'weather-check-in'
-                      ? 'Cloud and weather'
-                      : previewType === 'thought-path'
-                        ? 'Thought path'
-                          : previewType === 'values-garden'
-                            ? 'Growing garden'
-                            : previewType === 'creative-drawing'
-                              ? 'Creative drawing'
-                              : 'Feelings monster'}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="admin-field">
-              <span>Thumbnail / image description *</span>
-              <input
-                onChange={(event) =>
-                  setValues({
-                    ...values,
-                    thumbnailLabel: event.currentTarget.value,
-                  })
-                }
-                required
-                value={values.thumbnailLabel}
-              />
-            </label>
-            <p className="admin-form-help admin-field-full">
-              Image upload is not included in this local prototype; the selected
-              illustration is used as a safe placeholder.
-            </p>
           </div>
         </section>
 

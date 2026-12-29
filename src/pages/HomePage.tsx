@@ -1,9 +1,11 @@
-import { sampleGames } from '../data/games'
-import { getApprovedGames } from '../types/game'
+import { builtInGames } from '../data/games'
+import { GameArt } from '../components/GameCard'
 import { BrandMark } from '../components/SiteHeader'
 import useAuth from '../auth/useAuth'
+import { ageLabel, KITE_JOIN_URL, KITE_URL } from '../lib/launch'
 
-const featuredGames = getApprovedGames(sampleGames).slice(0, 4)
+const FEATURED = ['feelings-monster', 'talk-tower', 'weather-report', 'emotion-explorer']
+const featuredGames = FEATURED.flatMap((id) => builtInGames.filter((game) => game.id === id))
 
 export default function HomePage({
   activePage,
@@ -36,6 +38,9 @@ export default function HomePage({
             >
               Games Library
             </a>
+            <a className="pp-nav-link" href={KITE_URL}>
+              Session Room
+            </a>
             <a
               aria-current={activePage === 'therapist' ? 'page' : undefined}
               className={`pp-nav-link${activePage === 'therapist' ? ' pp-nav-link-active' : ''}`}
@@ -45,11 +50,11 @@ export default function HomePage({
             </a>
           </div>
           <div className="pp-nav-actions">
-            <a className="pp-button pp-button-ghost" href="#library">
-              Explore games
+            <a className="pp-button pp-button-ghost" href={KITE_JOIN_URL}>
+              Join a session
             </a>
-            <a className="pp-button pp-button-primary" href={therapistPortalHref}>
-              Get started
+            <a className="pp-button pp-button-primary" href="#library">
+              Explore activities
             </a>
           </div>
         </div>
@@ -66,8 +71,8 @@ export default function HomePage({
               Better sessions start with better <em>tools</em>.
             </h1>
             <p className="pp-hero-description">
-              Explore therapist-designed resources and interactive games that
-              bring creativity, connection, and skill-building into therapy.
+              Worksheets, games and drawing activities for therapists and kids
+              to do together, side by side on one screen or live on two.
             </p>
             <div className="pp-hero-actions">
               <a className="pp-button pp-button-primary pp-button-large" href="#library">
@@ -77,6 +82,9 @@ export default function HomePage({
                 See How It Works
               </a>
             </div>
+            <p className="pp-hero-join">
+              Have a room code? <a href={KITE_JOIN_URL}>Join a session</a>
+            </p>
             <ul className="pp-hero-trust">
               <li className="pp-trust-item">
                 <svg className="pp-trust-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -94,7 +102,7 @@ export default function HomePage({
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span className="pp-trust-label">Secure clinician accounts</span>
+                <span className="pp-trust-label">Work stays on your device</span>
               </li>
               <li className="pp-trust-item">
                 <svg className="pp-trust-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -246,18 +254,18 @@ export default function HomePage({
           <div className="pp-section-header">
             <span className="pp-eyebrow">Featured activities</span>
             <h2 className="pp-heading">
-              Games designed for real therapeutic goals
+              {builtInGames.length} activities, with a goal behind each one
             </h2>
-           <p className="pp-section-description">
-  Browse a collection of activities created to support growth, connection,
-  and therapeutic goals. Open a game to preview it or launch it in a session.
-</p>
+            <p className="pp-section-description">
+              They’re adapted from CBT, DBT, play therapy and mindfulness, and
+              the wording changes for little kids, kids and teens.
+            </p>
           </div>
           <div className="pp-game-grid">
             {featuredGames.map((game) => (
               <article key={game.id} className="pp-game-card">
                 <div className="pp-game-visual">
-                  <GameIcon type={game.previewType} />
+                  <GameArt game={game} />
                   <span className="pp-game-tag">
                     {game.category ?? 'Therapeutic Activities'}
                   </span>
@@ -268,7 +276,7 @@ export default function HomePage({
                   <div className="pp-game-meta">
                     <span className="pp-meta-item">{game.durationMinutes} min</span>
                     <span className="pp-meta-divider" aria-hidden="true">•</span>
-                    <span className="pp-meta-item">{game.formats.join(' / ')}</span>
+                    <span className="pp-meta-item">{ageLabel(game)}</span>
                   </div>
                 </div>
                 <a
@@ -283,7 +291,7 @@ export default function HomePage({
           </div>
           <div className="pp-featured-actions">
             <a className="pp-button pp-button-outline" href="#library">
-              Browse all games<span aria-hidden="true"> →</span>
+              Browse all activities<span aria-hidden="true"> →</span>
             </a>
           </div>
         </div>
@@ -335,21 +343,18 @@ export default function HomePage({
         <div className="pp-cta-inner">
           <div className="pp-cta-copy">
             <span className="pp-eyebrow">Ready to begin?</span>
-           <h2 className="pp-heading">Explore your therapeutic workspace</h2>
-<p className="pp-cta-body">
-  Sign in or create an account to discover games, activities, and resources.
-  <br />
-  Start exploring, find what resonates with your clients, and make it part of
-  <br />
-  your next session.
-</p>
+            <h2 className="pp-heading">Pick something for your next session</h2>
+            <p className="pp-cta-body">
+              You don’t need an account. Choose an activity, or open the session
+              room and add a child’s first name to start.
+            </p>
           </div>
           <div className="pp-cta-actions">
-            <a className="pp-button pp-button-primary pp-button-large" href="#therapist/register">
-              Create an account
+            <a className="pp-button pp-button-primary pp-button-large" href="#library">
+              Browse activities
             </a>
-            <a className="pp-button pp-button-ghost pp-button-large" href="#library">
-              Browse games
+            <a className="pp-button pp-button-ghost pp-button-large" href={KITE_URL}>
+              Open the session room
             </a>
           </div>
         </div>
@@ -364,12 +369,11 @@ export default function HomePage({
           <nav className="pp-footer-nav" aria-label="Footer navigation">
             <a href="#home">Home</a>
             <a href="#library">Games Library</a>
+            <a href={KITE_URL}>Session Room</a>
             <a href={therapistPortalHref}>Therapist Portal</a>
-            <a href="#featured">Featured Games</a>
           </nav>
           <p className="pp-footer-text">
-            A gentle space for play, reflection, and connection. Designed for
-            therapists and the clients they serve.
+            A gentle space for play, reflection, and connection.
           </p>
         </div>
       </footer>
@@ -377,87 +381,24 @@ export default function HomePage({
   )
 }
 
-function GameIcon({ type }: { type: string }) {
-  return (
-    <div className="pp-game-icon">
-      {type === 'weather-check-in' && (
-        <>
-          <svg className="pp-icon-weather" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M3 10a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6M5 10v-1a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1z" />
-            <path d="M13 10v2m-4-2h2m-8 2v2m4-2h2" />
-          </svg>
-        </>
-      )}
-      {type === 'thought-path' && (
-        <>
-          <svg className="pp-icon-thought" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="6" cy="6" r="1" />
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="18" cy="18" r="1" />
-            <path d="M7 7L11 11M13 13L17 17" />
-          </svg>
-        </>
-      )}
-      {type === 'values-garden' && (
-        <>
-          <svg className="pp-icon-garden" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 2v8m0 8l-4-4m4 4l4-4m-4 4v-4" />
-            <path d="M8 20a4 4 0 0 0 8 0M12 16a2 2 0 0 0-2-2v-2a2 2 0 1 1 4 0v2a2 2 0 0 0-2 2" />
-          </svg>
-        </>
-      )}
-      {type === 'creative-drawing' && (
-        <>
-          <svg className="pp-icon-drawing" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-            <path d="M8 8l4 4m-2 0l2-2" />
-          </svg>
-        </>
-      )}
-      {type === 'feelings-monster' && (
-        <>
-          <svg className="pp-icon-monster" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="12" cy="10" r="5" />
-            <circle cx="9" cy="8" r="1" />
-            <circle cx="15" cy="8" r="1" />
-            <path d="M9 13Q12 16 15 13" />
-          </svg>
-        </>
-      )}
-      {![
-        'weather-check-in',
-        'thought-path',
-        'values-garden',
-        'creative-drawing',
-        'feelings-monster',
-      ].includes(type) && (
-        <svg className="pp-icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v20M2 12h20" />
-        </svg>
-      )}
-    </div>
-  )
-}
-
 const steps = [
   {
     number: '01',
-    title: 'Explore the library',
+    title: 'Choose an activity',
     body:
-      'Browse therapeutic games organized by modality, goal, and age group. Each activity includes facilitator notes so you can lead with intention.',
+      'Browse by topic, goal, age or time. Each activity has notes on why it helps and how to use it.',
   },
   {
     number: '02',
-    title: 'Choose an activity',
+    title: 'Open it in the session room',
     body:
-      'Preview any game to see how it works, then launch it in a session or share it with your client through a local demo invitation.',
+      'Pick the child it’s for and the wording fits their age. Everything they do is saved in your browser.',
   },
   {
     number: '03',
-    title: 'Play and reflect together',
+    title: 'Work on it together',
     body:
-      'Clients join without creating an account. You facilitate the experience, observe, and support the moments that matter most.',
+      'Share one screen, or start a live session. The child joins with a room code, no account needed, and you both type, draw and play at once.',
   },
 ]
 
@@ -466,28 +407,28 @@ const benefits = [
     label: 'Emotional expression',
     title: 'Feelings, without pressure',
     body:
-      'Activities like Feelings Weather Report help clients name and explore emotions at their own pace.',
+      'Activities like Feelings Weather Report help kids name and explore emotions at their own pace.',
     color: 'forest',
   },
   {
-    label: 'Creativity & play',
-    title: 'An open-ended art studio',
+    label: 'Creativity and play',
+    title: 'Room to make things',
     body:
-      'Creative Drawing Studio gives clients a judgment-free canvas to experiment with color, marks, and imagination.',
+      'Draw with crayons, shapes and stickers, build a Feelings Monster, or stack a Talk Tower. Pictures can be downloaded to keep.',
     color: 'sage',
   },
   {
     label: 'Connection',
-    title: 'Shared play, together',
+    title: 'Live on two devices',
     body:
-      'Local shared-session demos let therapists and clients play side by side in real time, building rapport through activity.',
+      'See each other’s writing, drawing and moves as they happen. You decide who comes in and which page is open.',
     color: 'peach',
   },
   {
     label: 'Therapist-guided',
-    title: 'Facilitated by you',
+    title: 'Plans, progress and notes',
     body:
-      'Every game includes facilitator notes so you can lead sessions intentionally and adapt to each client’s needs.',
+      'Follow a suggested session plan, look back at dated copies, and keep your own notes beside each child’s work.',
     color: 'lavender',
   },
 ]

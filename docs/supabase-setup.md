@@ -118,7 +118,10 @@ protected.
 7. Standard `user` accounts cannot create sessions. A platform owner must
    assign `therapist` to an eligible account before testing session creation.
 
-## 6. Enable shared game sessions
+## 6. Enable shared game sessions (not used by the site right now)
+
+Live sessions run through Kite and need no setup. Skip this step unless you're
+working on linking sessions to accounts.
 
 1. Apply `supabase/migrations/20261213000000_games_and_owner_policies.sql`
    after the profile migration if it has not already been applied.

@@ -1,5 +1,9 @@
 # Phase 4: accounts and shared sessions
 
+> **Not in use right now.** Live sessions run through Kite (see the main README). This
+> describes the prototype's server-run invitations, whose database and function code are
+> kept as the starting point for linking sessions to therapist accounts.
+
 ## Current implementation
 
 - Supabase Auth handles account registration, sign-in, sign-out, and password

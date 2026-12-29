@@ -37,8 +37,8 @@ export default function AdminSettingsPage({
           Storage key <code>{ADMIN_STORAGE_KEY}</code>
         </div>
         <p>
-          Reset to Sample Data is temporarily unavailable so the original
-          browser catalog remains intact throughout the migration.
+          Only new and changed games are stored, so built-in activities keep
+          receiving updates.
         </p>
       </section>
 

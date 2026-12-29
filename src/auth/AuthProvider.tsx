@@ -140,7 +140,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       password,
       options: {
         data: { display_name: displayName.trim() },
-        emailRedirectTo: `${window.location.origin}/#therapist/login?confirmed=1`,
+        emailRedirectTo: `${window.location.origin}${window.location.pathname}#therapist/login?confirmed=1`,
       },
     })
     if (error) throw error
@@ -163,7 +163,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const requestPasswordReset: AuthContextValue['requestPasswordReset'] =
     async (email) => {
       const { error } = await requireClient().auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/#therapist/recover?reset=1`,
+        redirectTo: `${window.location.origin}${window.location.pathname}#therapist/recover?reset=1`,
       })
       if (error) throw error
     }

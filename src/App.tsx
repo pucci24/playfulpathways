@@ -1,7 +1,5 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import useAuth from './auth/useAuth'
-import { getSharedSessionGame } from './collaboration/sharedSessions'
-import type { SharedParticipantRole } from './collaboration/useSharedGameState'
 import AdminLayout, {
   type AdminSection,
 } from './components/admin/AdminLayout'
@@ -13,22 +11,14 @@ import AdminGamePreviewPage from './pages/admin/AdminGamePreviewPage'
 import AdminOverviewPage from './pages/admin/AdminOverviewPage'
 import AdminSettingsPage from './pages/admin/AdminSettingsPage'
 import GameEditorPage from './pages/admin/GameEditorPage'
-import ChildPreviewPage from './pages/ChildPreviewPage'
 import GameDetailsPage from './pages/GameDetailsPage'
-import GamePlayerPage from './pages/GamePlayerPage'
 import GamesLibraryPage from './pages/GamesLibraryPage'
 import HomePage from './pages/HomePage'
-import ShareGamePage from './pages/ShareGamePage'
 import type { TherapistAccessMode } from './pages/TherapistAccessPage'
 import TherapistPortalPage, {
   type TherapistPortalSection,
 } from './pages/TherapistPortalPage'
-import ClientJoinPage from './pages/ClientJoinPage'
-import DrawingStudioPage from './games/creative/DrawingStudioPage'
-import FeelingsMonsterPage from './games/creative/FeelingsMonsterPage'
-import PhaserGameContainer from './components/phaser/PhaserGameContainer'
-import { TestScene } from './components/phaser/scenes/TestScene'
-import { BootScene } from './games/emotion-explorer/scenes/BootScene'
+import { currentGameId } from './data/games'
 import useGameStore from './hooks/useGameStore'
 import {
   getAllowedStatusTransitions,
@@ -36,32 +26,24 @@ import {
   type GameStatus,
   type TherapeuticGame,
 } from './types/game'
+import { launchHref } from './lib/launch'
 import './App.css'
 import './styles/Library.css'
 import './styles/Admin.css'
-import './styles/CreativeGames.css'
 import './styles/PhaseFour.css'
 import './styles/VisualRefresh.css'
+import './styles/Activities.css'
 
+const EmotionExplorerPage = lazy(() => import('./games/emotion-explorer/EmotionExplorerPage'))
 const TherapistAccessPage = lazy(() => import('./pages/TherapistAccessPage'))
 
 type Route =
   | { page: 'home' }
   | { page: 'library' }
   | { page: 'details'; gameId: string }
-  | { page: 'share'; gameId: string }
-  | { page: 'childPreview'; gameId: string }
-  | {
-      page: 'player'
-      gameId: string
-      sharedSessionId?: string
-      sessionRole?: SharedParticipantRole
-    }
+  | { page: 'player'; gameId: string }
   | { page: 'therapistAccess'; mode: TherapistAccessMode }
   | { page: 'therapistPortal'; section: TherapistPortalSection }
-  | { page: 'clientJoin'; invitationToken: string }
-  | { page: 'phaser-test' }
-  | { page: 'emotion-explorer' }
   | { page: 'admin'; section: AdminSection }
   | { page: 'adminEditor'; gameId?: string }
   | { page: 'adminPreview'; gameId: string }
@@ -78,36 +60,14 @@ const adminSections: AdminSection[] = [
 ]
 
 function parseRoute(hash: string): Route {
-  const [path, query = ''] = hash.replace(/^#/, '').split('?')
+  const [path] = hash.replace(/^#/, '').split('?')
   const [page, section, gameId] = (path || 'home').split('/')
-  const params = new URLSearchParams(query)
 
   if (page === 'home') return { page: 'home' }
   if (page === 'library' || page === 'games') return { page: 'library' }
-  if (page === 'game' && section) return { page: 'details', gameId: section }
-  if (page === 'share' && section) return { page: 'share', gameId: section }
-  if (page === 'child-preview' && section) {
-    return { page: 'childPreview', gameId: section }
-  }
-  if (page === 'play' && section) {
-    const role = params.get('role')
-    return {
-      page: 'player',
-      gameId: section,
-      sharedSessionId: params.get('session') || undefined,
-      sessionRole:
-        role === 'therapist' || role === 'client' ? role : undefined,
-    }
-  }
-  if (page === 'join' && section) {
-    return { page: 'clientJoin', invitationToken: section }
-  }
-  if (page === 'phaser-test') {
-    return { page: 'phaser-test' }
-  }
-  if (page === 'emotion-explorer') {
-    return { page: 'emotion-explorer' }
-  }
+  if (page === 'game' && section) return { page: 'details', gameId: currentGameId(section) }
+  if (page === 'play' && section) return { page: 'player', gameId: currentGameId(section) }
+  if (page === 'emotion-explorer') return { page: 'player', gameId: 'emotion-explorer' }
   if (page === 'therapist') {
     if (
       section === 'login' ||
@@ -120,7 +80,6 @@ function parseRoute(hash: string): Route {
       'overview',
       'games',
       'favorites',
-      'start',
       'sessions',
       'settings',
     ]
@@ -144,16 +103,10 @@ function parseRoute(hash: string): Route {
   return { page: 'notFound' }
 }
 
-function ChildHeader({ label }: { label: string }) {
-  return (
-    <header className="child-header">
-      <a className="brand" href="#home" aria-label="Playful Pathways home">
-        <BrandMark />
-        <span>Playful Pathways</span>
-      </a>
-      <span className="child-header-label">{label}</span>
-    </header>
-  )
+/** Kite has its own page, so playing one of its activities means going there. */
+function OpenInKite({ href }: { href: string }) {
+  useEffect(() => { window.location.replace(href) }, [href])
+  return <p className="page-container"><a href={href}>Open the activity</a></p>
 }
 
 function SiteFooter() {
@@ -177,7 +130,7 @@ function NotFoundPage() {
       <p className="eyebrow">Let&apos;s find another path</p>
       <h1>We couldn&apos;t find that page.</h1>
       <p className="page-intro">
-        The link may be out of date, or this sample game may not exist.
+        The link may be out of date.
       </p>
       <a className="primary-button" href="#library">
         Browse the library <span aria-hidden="true">→</span>
@@ -191,7 +144,7 @@ function AdminNotFoundPage() {
     <div className="admin-empty-state">
       <span aria-hidden="true">✿</span>
       <h2>Game not found</h2>
-      <p>This game may have been removed from the local prototype data.</p>
+      <p>It may have been removed from this browser.</p>
       <a className="admin-secondary-button" href="#admin/library">
         Return to game library
       </a>
@@ -237,7 +190,13 @@ function App() {
   )
 
   useEffect(() => {
-    const updateRoute = () => setRoute(parseRoute(window.location.hash))
+    const updateRoute = () => {
+      const next = parseRoute(window.location.hash)
+      // In-page links on the home page (#how-it-works) aren't pages of their own.
+      if (next.page === 'notFound' && document.getElementById(window.location.hash.slice(1))) return
+      setRoute(next)
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
     window.addEventListener('hashchange', updateRoute)
     return () => window.removeEventListener('hashchange', updateRoute)
   }, [])
@@ -246,20 +205,10 @@ function App() {
     route.page === 'admin' ||
     route.page === 'adminEditor' ||
     route.page === 'adminPreview'
-  const localGame =
-    'gameId' in route
-      ? (isAdminRoute
-          ? games.find((item) => item.id === route.gameId)
-          : getApprovedGames(games).find((item) => item.id === route.gameId))
-      : undefined
-  const sessionGame =
-    route.page === 'player' && route.sharedSessionId
-      ? getSharedSessionGame(route.sharedSessionId)
-      : undefined
   const game =
-    route.page === 'player' && route.sharedSessionId
-      ? sessionGame ?? localGame
-      : localGame
+    'gameId' in route
+      ? (isAdminRoute ? games : getApprovedGames(games)).find((item) => item.id === route.gameId)
+      : undefined
   const activePage =
     route.page === 'home'
       ? 'home'
@@ -374,52 +323,19 @@ function App() {
       case 'details':
         pageContent = game ? <GameDetailsPage game={game} /> : <NotFoundPage />
         break
-      case 'share':
-        pageContent = game ? <ShareGamePage game={game} /> : <NotFoundPage />
-        break
-      case 'childPreview':
-        pageContent = game ? <ChildPreviewPage game={game} /> : <NotFoundPage />
-        break
-      case 'player':
-        pageContent = !game ? (
+      case 'player': {
+        const href = game && launchHref(game)
+        pageContent = !href ? (
           <NotFoundPage />
-        ) : game.experience === 'drawing-studio' ? (
-          <DrawingStudioPage
-            game={game}
-            key={`${game.id}-${route.sharedSessionId ?? 'solo'}`}
-            sessionRole={route.sessionRole}
-            sharedSessionId={route.sharedSessionId}
-          />
-        ) : game.experience === 'feelings-monster' ? (
-          <FeelingsMonsterPage
-            game={game}
-            key={`${game.id}-${route.sharedSessionId ?? 'solo'}`}
-            sessionRole={route.sessionRole}
-            sharedSessionId={route.sharedSessionId}
-          />
-        ) : game.experience === 'emotion-explorer' ? (
-          <PhaserGameContainer
-            key={`${game.id}-${route.sharedSessionId ?? 'solo'}-${route.sessionRole ?? 'therapist'}`}
-            scene={BootScene}
-          />
+        ) : href.startsWith('#') ? (
+          <Suspense fallback={<p className="page-container">Loading the game…</p>}>
+            <EmotionExplorerPage />
+          </Suspense>
         ) : (
-          <>
-            <section aria-label="Development placeholder" className="page-container">
-              <p className="eyebrow">Development placeholder</p>
-              <p>
-                {game.title} does not yet have a full playable experience. The
-                activity below is a short preview, not the full game.
-              </p>
-            </section>
-            <GamePlayerPage
-              game={game}
-              key={`${game.id}-${route.sharedSessionId ?? 'solo'}`}
-              sessionRole={route.sessionRole}
-              sharedSessionId={route.sharedSessionId}
-            />
-          </>
+          <OpenInKite href={href} />
         )
         break
+      }
       case 'therapistAccess':
         pageContent = (
           <Suspense fallback={<p className="page-container">Loading account setup…</p>}>
@@ -429,17 +345,6 @@ function App() {
         break
       case 'therapistPortal':
         pageContent = <TherapistPortalPage games={games} section={route.section} />
-        break
-      case 'clientJoin':
-        pageContent = (
-          <ClientJoinPage invitationToken={route.invitationToken} />
-        )
-        break
-      case 'phaser-test':
-        pageContent = <PhaserGameContainer scene={TestScene} />
-        break
-      case 'emotion-explorer':
-        pageContent = <PhaserGameContainer scene={BootScene} />
         break
       case 'notFound':
         pageContent = <NotFoundPage />
@@ -501,32 +406,18 @@ function App() {
     }
   }
 
-  const isChildExperience =
-    route.page === 'childPreview' ||
-    route.page === 'player' ||
-    route.page === 'clientJoin'
   const adminSection = isAdminRoute ? getAdminSection(route, game) : null
   const canAccessAdmin =
     !authLoading && !profileError && profile?.role === 'admin'
 
   return (
     <>
-      {isChildExperience ? (
-        <ChildHeader
-          label={
-            route.page === 'player' && route.sharedSessionId
-              ? 'Shared-session demo'
-              : route.page === 'clientJoin'
-                ? 'Invitation demo'
-                : 'Preview experience'
-          }
-        />
-      ) : route.page !== 'home' ? (
+      {route.page !== 'home' && (
         <SiteHeader
           activePage={activePage}
           showAdmin={!authLoading && profile?.role === 'admin'}
         />
-      ) : null}
+      )}
       <main>
         {isAdminRoute && adminSection && canAccessAdmin ? (
           <AdminLayout
@@ -539,7 +430,7 @@ function App() {
           pageContent
         )}
       </main>
-      {!isChildExperience && route.page !== 'home' && <SiteFooter />}
+      {route.page !== 'home' && route.page !== 'player' && <SiteFooter />}
     </>
   )
 }

@@ -1,17 +1,8 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useState } from 'react'
 import useAuth from '../auth/useAuth'
-import {
-  createSharedGameSession,
-  endSharedGameSession,
-  getSharedGameSessionStatus,
-  getSharedSessionInvitation,
-  listSharedGameSessions,
-  sharedInvitationUrl,
-  storeSharedSessionAccess,
-  storeSharedSessionGame,
-  storeSharedSessionInvitation,
-  type SharedGameSession,
-} from '../collaboration/sharedSessions'
+import { GameArt } from '../components/GameCard'
+import { currentGameId } from '../data/games'
+import { ageLabel, KITE_JOIN_URL, KITE_URL, launchHref } from '../lib/launch'
 import type { TherapeuticGame } from '../types/game'
 import { getApprovedGames } from '../types/game'
 
@@ -19,16 +10,14 @@ export type TherapistPortalSection =
   | 'overview'
   | 'games'
   | 'favorites'
-  | 'start'
   | 'sessions'
   | 'settings'
 
 const PORTAL_NAV: { id: TherapistPortalSection; label: string; icon: string }[] = [
   { id: 'overview', label: 'Overview', icon: '⌂' },
-  { id: 'games', label: 'Browse Games', icon: '▦' },
+  { id: 'games', label: 'Browse Activities', icon: '▦' },
   { id: 'favorites', label: 'Favorites', icon: '♡' },
-  { id: 'start', label: 'Start a Shared Session', icon: '↗' },
-  { id: 'sessions', label: 'Active Sessions', icon: '◷' },
+  { id: 'sessions', label: 'Session Room', icon: '↗' },
   { id: 'settings', label: 'Account Settings', icon: '⚙' },
 ]
 
@@ -40,9 +29,9 @@ function readIdList(key: string) {
   if (saved === null) return []
   const parsed: unknown = JSON.parse(saved)
   if (!Array.isArray(parsed) || !parsed.every((item) => typeof item === 'string')) {
-    throw new Error('Saved demo therapist preferences are not in the expected format.')
+    throw new Error('Saved therapist preferences are not in the expected format.')
   }
-  return parsed
+  return [...new Set(parsed.map(currentGameId))]
 }
 
 function loadPortalPreferences() {
@@ -59,7 +48,7 @@ function loadPortalPreferences() {
       error:
         error instanceof Error
           ? error.message
-          : 'Could not load local demo preferences.',
+          : 'Could not load local preferences.',
     }
   }
 }
@@ -71,22 +60,18 @@ function writeIdList(key: string, values: string[]) {
 function GameTile({
   game,
   favorite,
-  canStart,
   onFavorite,
-  onStartLocal,
-  onStartRemote,
+  onOpen,
 }: {
   game: TherapeuticGame
   favorite: boolean
-  canStart: boolean
   onFavorite: () => void
-  onStartLocal: () => void
-  onStartRemote: () => void
+  onOpen: () => void
 }) {
   return (
     <article className="portal-game-card">
       <div className="portal-game-art" aria-hidden="true">
-        <span>{game.experience === 'drawing-studio' ? '✿' : game.experience === 'feelings-monster' ? '◉' : '✦'}</span>
+        <GameArt game={game} />
       </div>
       <div className="portal-game-content">
         <div className="portal-game-title-row">
@@ -107,59 +92,15 @@ function GameTile({
         <p>{game.shortDescription}</p>
         <div className="portal-game-tags">
           <span>{game.durationMinutes} min</span>
-          <span>{game.ageGroups.length} age groups</span>
+          <span>{ageLabel(game)}</span>
           <span>{game.formats.join(' / ')}</span>
         </div>
         <div className="portal-game-actions">
           <a className="portal-secondary-button" href={`#game/${game.id}`}>View details</a>
-          <a className="portal-secondary-button" href={`#play/${game.id}`} onClick={onStartLocal}>Start Local Session</a>
-          <button
-            className="portal-primary-button"
-            disabled={!canStart}
-            onClick={() => void onStartRemote()}
-            title={!canStart ? 'A therapist account is required to start a remote session.' : undefined}
-            type="button"
-          >
-            Start Remote Session
-          </button>
+          {launchHref(game) && (
+            <a className="portal-primary-button" href={launchHref(game)} onClick={onOpen}>Use activity</a>
+          )}
         </div>
-        {!canStart && <p className="portal-disabled-note">A therapist account is required to start a remote session.</p>}
-      </div>
-    </article>
-  )
-}
-
-function SessionRow({
-  session,
-  onCopy,
-  onEnd,
-}: {
-  session: SharedGameSession
-  onCopy: () => void
-  onEnd: () => void
-}) {
-  const status = getSharedGameSessionStatus(session)
-  return (
-    <article className="portal-session-row">
-      <div>
-        <h3>{session.gameTitle}</h3>
-        <p>
-          Created {new Date(session.createdAt).toLocaleString()} · expires{' '}
-          {new Date(session.expiresAt).toLocaleTimeString()}
-        </p>
-      </div>
-      <span className={`portal-session-status status-${status}`}>{status}</span>
-      <div className="portal-session-actions">
-        {status === 'active' && (
-          <>
-            <button className="portal-secondary-button" onClick={onCopy} type="button">
-              Copy invitation
-            </button>
-            <button className="portal-danger-button" onClick={onEnd} type="button">
-              End session
-            </button>
-          </>
-        )}
       </div>
     </article>
   )
@@ -175,11 +116,7 @@ export default function TherapistPortalPage({
   const { profile, user, signOut } = useAuth()
   const approvedGames = getApprovedGames(games)
   const [preferences, setPreferences] = useState(loadPortalPreferences)
-  const [sessions, setSessions] = useState<SharedGameSession[]>([])
-  const [sessionError, setSessionError] = useState('')
-  const [notice, setNotice] = useState('')
   const [authError, setAuthError] = useState('')
-  const canManageSessions = profile?.role === 'therapist' || profile?.role === 'admin'
 
   const handleSignOut = async () => {
     try {
@@ -191,23 +128,6 @@ export default function TherapistPortalPage({
       )
     }
   }
-
-  const refreshSessions = useCallback(async () => {
-    try {
-      setSessions(await listSharedGameSessions())
-      setSessionError('')
-    } catch (error) {
-      setSessionError(
-        error instanceof Error ? error.message : 'Could not load shared sessions.',
-      )
-    }
-  }, [])
-
-  useEffect(() => {
-    if (canManageSessions && (section === 'overview' || section === 'sessions')) {
-      void refreshSessions()
-    }
-  }, [canManageSessions, refreshSessions, section])
 
   const toggleFavorite = (gameId: string) => {
     const favorites = preferences.favorites.includes(gameId)
@@ -221,8 +141,8 @@ export default function TherapistPortalPage({
         ...current,
         error:
           error instanceof Error
-            ? `Could not save demo favorites: ${error.message}`
-            : 'Could not save demo favorites.',
+            ? `Could not save favorites: ${error.message}`
+            : 'Could not save favorites.',
       }))
     }
   }
@@ -237,64 +157,9 @@ export default function TherapistPortalPage({
         ...current,
         error:
           error instanceof Error
-            ? `Could not save recent demo games: ${error.message}`
-            : 'Could not save recent demo games.',
+            ? `Could not save recent games: ${error.message}`
+            : 'Could not save recent games.',
       }))
-    }
-  }
-
-  const startRemoteSession = async (game: TherapeuticGame) => {
-    try {
-      const created = await createSharedGameSession(game.id)
-      const invitationUrl = sharedInvitationUrl(created.invitationToken)
-      storeSharedSessionAccess(
-        created.session.id,
-        created.accessToken,
-        created.participantRole,
-      )
-      storeSharedSessionInvitation(created.session.id, invitationUrl)
-      storeSharedSessionGame(created.session.id, created.game)
-      recordRecentGame(game.id)
-      setSessions((current) => [created.session, ...current])
-      window.location.hash = `#play/${game.id}?session=${encodeURIComponent(created.session.id)}&role=therapist`
-    } catch (error) {
-      setSessionError(
-        error instanceof Error
-          ? error.message
-          : 'Could not start a shared session.',
-      )
-    }
-  }
-
-  const endSession = async (session: SharedGameSession) => {
-    try {
-      await endSharedGameSession(session.id)
-      await refreshSessions()
-      setNotice('The shared session has ended.')
-    } catch (error) {
-      setSessionError(
-        error instanceof Error
-          ? `Could not end the session: ${error.message}`
-          : 'Could not end the session.',
-      )
-    }
-  }
-
-  const copyInvitation = async (session: SharedGameSession) => {
-    const url = getSharedSessionInvitation(session.id)
-    if (!url) {
-      setNotice('The original invitation link is no longer available in this tab.')
-      return
-    }
-    try {
-      await navigator.clipboard.writeText(url)
-      setNotice('Invitation link copied.')
-    } catch (error) {
-      setNotice(
-        error instanceof Error
-          ? `Could not copy the invitation: ${error.message}`
-          : 'Could not copy the invitation.',
-      )
     }
   }
 
@@ -305,9 +170,6 @@ export default function TherapistPortalPage({
   const recentGames = preferences.recent
     .map((id) => approvedGames.find((game) => game.id === id))
     .filter((game): game is TherapeuticGame => Boolean(game))
-  const activeSessions = sessions.filter(
-    (session) => getSharedGameSessionStatus(session) === 'active',
-  )
 
   return (
     <>
@@ -356,85 +218,59 @@ export default function TherapistPortalPage({
           <div className="portal-sidebar-note">
             <strong>Workspace note</strong>
             <p>
-              Favorites and recent games are stored in this browser. Shared
-              sessions are server-managed and clients do not need an account.
+              Favorites and recent games are kept in this browser. Children’s
+              work is kept by the session room, also only in this browser.
             </p>
           </div>
         </aside>
 
         <section className="portal-main">
-          <div className="portal-demo-warning" role="note">
-            Game catalog and therapist preferences are prototype data. Shared
-            sessions are server-validated, time-limited, and do not store client
-            identity or clinical notes.
-          </div>
-          {(authError || preferences.error || sessionError || notice) && (
-            <p
-              aria-live="polite"
-              className={authError || sessionError ? 'portal-error' : 'portal-notice'}
-              role={authError ? 'alert' : 'status'}
-            >
-              {authError || sessionError || preferences.error || notice}
-            </p>
+          {(authError || preferences.error) && (
+            <p className="portal-error" role="alert">{authError || preferences.error}</p>
           )}
 
           {section === 'overview' && (
             <div className="portal-section-content">
               <div className="portal-stat-grid">
-                <article><span>Approved games</span><strong>{approvedGames.length}</strong><small>Available in this sample library</small></article>
-                <article><span>Favorite games</span><strong>{preferences.favorites.length}</strong><small>Saved in this browser only</small></article>
-                <article><span>Active shared sessions</span><strong>{activeSessions.length}</strong><small>Private and time-limited</small></article>
+                <article><span>Activities</span><strong>{approvedGames.length}</strong><small>In the library</small></article>
+                <article><span>Favorites</span><strong>{preferences.favorites.length}</strong><small>Saved in this browser only</small></article>
+                <article><span>Session room</span><a className="portal-primary-button" href={KITE_URL}>Open</a><small>Children, worksheets and live sessions</small></article>
               </div>
-              <div className="portal-subsection-heading"><h2>Recently played</h2><a href="#therapist/games">Browse all</a></div>
+              <div className="portal-subsection-heading"><h2>Recently used</h2><a href="#therapist/games">Browse all</a></div>
               {recentGames.length ? (
                 <div className="portal-game-grid">
                   {recentGames.map((game) => (
                     <GameTile
-                      canStart={canManageSessions}
                       favorite={preferences.favorites.includes(game.id)}
                       game={game}
                       key={game.id}
                       onFavorite={() => toggleFavorite(game.id)}
-                      onStartLocal={() => recordRecentGame(game.id)}
-                      onStartRemote={() => startRemoteSession(game)}
+                      onOpen={() => recordRecentGame(game.id)}
                     />
                   ))}
                 </div>
-              ) : <p className="portal-empty-state">Your recent games will appear here after you start a shared session.</p>}
+              ) : <p className="portal-empty-state">Activities you open from here will show up in this list.</p>}
             </div>
           )}
 
-          {(section === 'games' || section === 'favorites' || section === 'start') && (
+          {(section === 'games' || section === 'favorites') && (
             <div className="portal-section-content">
-              {section === 'start' && (
-                <div className="portal-info-panel">
-                  <h2>Start a session</h2>
-                  <p>
-                    Start a local session to play together on this computer, or
-                    start a remote session to create a private therapist-client
-                    invitation. Remote invitations expire after one hour, and
-                    clients can join without creating an account.
-                  </p>
-                </div>
-              )}
               {visibleGames.length ? (
                 <div className="portal-game-grid">
                   {visibleGames.map((game) => (
                     <GameTile
-                      canStart={canManageSessions}
                       favorite={preferences.favorites.includes(game.id)}
                       game={game}
                       key={game.id}
                       onFavorite={() => toggleFavorite(game.id)}
-                      onStartLocal={() => recordRecentGame(game.id)}
-                      onStartRemote={() => startRemoteSession(game)}
+                      onOpen={() => recordRecentGame(game.id)}
                     />
                   ))}
                 </div>
               ) : (
                 <p className="portal-empty-state">
                   {section === 'favorites'
-                    ? 'No favorites yet. Add a game with the heart button in Browse Games.'
+                    ? 'No favorites yet. Add a game with the heart button in Browse Activities.'
                     : 'There are no approved games to display.'}
                 </p>
               )}
@@ -444,21 +280,18 @@ export default function TherapistPortalPage({
           {section === 'sessions' && (
             <div className="portal-section-content">
               <div className="portal-info-panel">
-                <h2>Shared sessions</h2>
-                <p>Sessions expire after one hour. Ending a session immediately revokes further access for both participants.</p>
-              </div>
-              {sessions.length ? (
-                <div className="portal-session-list">
-                  {sessions.map((session) => (
-                    <SessionRow
-                      key={session.id}
-                      onCopy={() => void copyInvitation(session)}
-                      onEnd={() => void endSession(session)}
-                      session={session}
-                    />
-                  ))}
+                <h2>Run a session</h2>
+                <p>
+                  The session room keeps each child’s worksheets and lets you
+                  work together on two devices. Pick a child, choose an activity
+                  and select Start live session. The child joins with a room code or a link,
+                  and you let them in. They don’t need an account.
+                </p>
+                <div className="portal-game-actions">
+                  <a className="portal-primary-button" href={`${KITE_URL}#/kids`}>Open the session room</a>
+                  <a className="portal-secondary-button" href={KITE_JOIN_URL}>Join with a code</a>
                 </div>
-              ) : <p className="portal-empty-state">No shared sessions have been created.</p>}
+              </div>
             </div>
           )}
 
@@ -468,8 +301,7 @@ export default function TherapistPortalPage({
                 <h2>Account</h2>
                 <p>
                   Your account identity and standard user role are managed by
-                  Supabase. Therapist-specific tools and per-account game history are
-                  not connected yet.
+                  Supabase. Favorites and children’s work aren’t tied to your account yet.
                 </p>
                 <p>
                   <strong>Email:</strong> {user?.email || 'Unavailable'}

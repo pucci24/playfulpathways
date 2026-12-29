@@ -69,13 +69,26 @@ export const PREVIEW_TYPES = [
   'emotion-explorer',
 ] as const
 export const GAME_CATEGORIES = [
+  'Getting to know you',
+  'Feelings and mood',
+  'Thoughts',
+  'Worries and bravery',
+  'Anger and big feelings',
+  'Calm and coping',
+  'Friends and relationships',
+  'Changes and loss',
+  'Safety and support',
+  'Strengths and values',
+  'Play',
   'Therapeutic Activities',
   'Creative and Art-Based Games',
 ] as const
 export const GAME_EXPERIENCES = [
+  'kite',
+  'emotion-explorer',
+  // Older records; these two now live in Kite.
   'drawing-studio',
   'feelings-monster',
-  'emotion-explorer',
 ] as const
 
 export type TherapeuticModality = (typeof THERAPEUTIC_MODALITIES)[number]
@@ -130,6 +143,18 @@ export interface TherapeuticGame {
   previewType: PreviewType
   category?: GameCategory
   experience?: GameExperience
+  /** The Kite activity this opens. */
+  kiteId?: string
+  kind?: string
+  emoji?: string
+  accent?: string
+  approach?: string
+  /** Exact ages, like 4–17. The age groups above are what the filters use. */
+  ages?: string
+  /** What the activity is called for other age groups. */
+  otherTitles?: string[]
+  /** What's on the page, in order. */
+  contents?: string[]
   status: GameStatus
   createdAt: string
   lastUpdated: string

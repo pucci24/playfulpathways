@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import GameCard from '../components/GameCard'
 import LibraryFilters from '../components/LibraryFilters'
-import { DEMO_ONLY_NOTICE } from '../data/games'
-import { getApprovedGames } from '../types/game'
+import { REVIEW_NOTICE } from '../data/games'
+import { AGE_GROUPS, GAME_CATEGORIES, getApprovedGames } from '../types/game'
 import { EMPTY_LIBRARY_FILTERS } from '../types/filters'
 import type { LibraryFiltersState } from '../types/filters'
 import type {
@@ -69,6 +69,7 @@ const CATEGORY_MATCHERS: Partial<
 function matchesSearch(game: TherapeuticGame, query: string) {
   const searchText = [
     game.title,
+    ...(game.otherTitles ?? []),
     game.category,
     game.shortDescription,
     game.description,
@@ -174,18 +175,15 @@ export default function GamesLibraryPage({
         <p className="eyebrow">Therapeutic activities and resources</p>
         <h1>Explore the Library</h1>
         <p className="page-intro">
-          Discover interactive activities and practical resources designed
-          to bring creativity, connection, and skill-building into therapy.
+          Worksheets, games and drawing activities to do together, on one
+          screen or two.
         </p>
       </div>
     </div>
 
       <div className="demo-banner activity-library-demo-banner" role="note">
         <span aria-hidden="true">✦</span>
-        <p>
-          <strong>Prototype library.</strong> Only Approved-status games appear
-          here. {DEMO_ONLY_NOTICE}
-        </p>
+        <p>{REVIEW_NOTICE}</p>
       </div>
 
       <div className="library-search-row activity-search-row">
@@ -251,6 +249,8 @@ export default function GamesLibraryPage({
 
       <div className="library-layout activity-library-layout">
         <LibraryFilters
+          ageGroups={AGE_GROUPS.filter((age) => approvedGames.some((game) => game.ageGroups.includes(age)))}
+          categories={GAME_CATEGORIES.filter((category) => approvedGames.some((game) => game.category === category))}
           filters={filters}
           onChange={setFilters}
           onClear={clearAll}
@@ -269,8 +269,7 @@ export default function GamesLibraryPage({
                 <>
                   <h2>No published activities yet</h2>
                   <p>
-                    Activities published by an administrator will appear here.
-                    Demo samples are only shown in the local development server.
+                    Activities approved by an administrator will appear here.
                   </p>
                   {(query.length > 0 ||
                     activeCategory !== 'All Resources') && (

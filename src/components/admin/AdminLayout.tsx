@@ -61,12 +61,10 @@ export default function AdminLayout({
 
       <div className="admin-content">
         <div className="admin-prototype-banner" role="note">
-          <strong>Administrator-only prototype</strong>
+          <strong>Library manager</strong>
           <span>
-            Fictional records and statuses only; this is not clinical approval.
-            The app checks the Supabase profile role before showing this
-            dashboard, but game data remains in browser storage and is not
-            protected by server-side game policies.
+            “Approved” means shown in the library, not clinically reviewed.
+            Edits stay in this browser and aren’t protected by the server yet.
           </span>
         </div>
         {storageError && (

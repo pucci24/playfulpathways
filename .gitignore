@@ -17,6 +17,10 @@ dist-ssr
 .env.*
 !.env.example
 
+# The Supabase command line's own notes; they include the project owner's email.
+supabase/.temp
+supabase/.branches
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

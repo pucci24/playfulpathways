@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import type { TherapeuticGame } from '../types/game'
 import { isTherapeuticGame } from '../lib/gameCatalogValidation'
-import { sampleGames } from '../data/games'
+import { builtInGames, OLD_SAMPLE_IDS } from '../data/games'
 
-export const ADMIN_STORAGE_KEY = 'playful-pathways.admin-games.v1'
+export const ADMIN_STORAGE_KEY = 'playful-pathways.admin-games.v2'
+const OLD_STORAGE_KEY = 'playful-pathways.admin-games.v1'
 
 interface LoadedGameStore {
   games: TherapeuticGame[]
@@ -11,58 +12,50 @@ interface LoadedGameStore {
   canPersist: boolean
 }
 
-function cloneSampleGames(): TherapeuticGame[] {
-  return sampleGames.map((game) => ({
-    ...game,
-    modalities: [...game.modalities],
-    goals: [...game.goals],
-    ageGroups: [...game.ageGroups],
-    formats: [...game.formats],
-    skills: [...game.skills],
-    therapistInstructions: [...game.therapistInstructions],
-  }))
+const builtInById = new Map(builtInGames.map((game) => [game.id, game]))
+
+/** Only new and changed games are stored, so updates to built-in ones still arrive. */
+function changesOnly(games: TherapeuticGame[]) {
+  return games.filter((game) => JSON.stringify(game) !== JSON.stringify(builtInById.get(game.id)))
+}
+
+function withChanges(changes: TherapeuticGame[]) {
+  const changed = new Map(changes.map((game) => [game.id, game]))
+  return [
+    ...builtInGames.map((game) => changed.get(game.id) ?? game),
+    ...changes.filter((game) => !builtInById.has(game.id)),
+  ]
 }
 
 function readGameStore(): LoadedGameStore {
   if (!import.meta.env.DEV) {
     return {
-      games: [],
+      games: builtInGames,
       error:
-        'The administrator dashboard and local storage are available only on the local Vite development server.',
+        'On the published site, catalog changes last only until the page is closed. Edit on the local development server to keep them.',
       canPersist: false,
     }
   }
 
   try {
-    const savedGames = window.localStorage.getItem(ADMIN_STORAGE_KEY)
-    if (savedGames === null) {
-      return { games: cloneSampleGames(), error: null, canPersist: true }
-    }
-
-    const parsed: unknown = JSON.parse(savedGames)
+    const saved = window.localStorage.getItem(ADMIN_STORAGE_KEY)
+    const old = saved === null ? window.localStorage.getItem(OLD_STORAGE_KEY) : null
+    const parsed: unknown = JSON.parse(saved ?? old ?? '[]')
     if (!Array.isArray(parsed) || !parsed.every(isTherapeuticGame)) {
       return {
-        games: cloneSampleGames(),
-        error:
-          'Saved administrator data is not in the expected format. Demo data is shown; reset local data to continue saving.',
+        games: builtInGames,
+        error: 'Saved catalog changes aren’t in the expected format, so they’re not shown. Nothing has been deleted.',
         canPersist: false,
       }
     }
-
-    const savedIds = new Set(parsed.map((game) => game.id))
-    const newBuiltInGames = cloneSampleGames().filter(
-      (game) => game.experience && !savedIds.has(game.id),
-    )
-    return {
-      games: [...parsed, ...newBuiltInGames],
-      error: null,
-      canPersist: true,
-    }
+    // The first prototype stored its samples too. Keep only games someone made.
+    const changes = old === null ? parsed : parsed.filter((game) => !OLD_SAMPLE_IDS.includes(game.id))
+    return { games: withChanges(changes), error: null, canPersist: true }
   } catch (error) {
     const reason = error instanceof Error ? error.message : 'Unknown error'
     return {
-      games: cloneSampleGames(),
-      error: `Local administrator data could not be read: ${reason}. Demo data is shown and changes are not being saved.`,
+      games: builtInGames,
+      error: `Saved catalog changes could not be read: ${reason}. New changes are not being saved.`,
       canPersist: false,
     }
   }
@@ -85,7 +78,7 @@ export default function useGameStore() {
       try {
         window.localStorage.setItem(
           ADMIN_STORAGE_KEY,
-          JSON.stringify(nextGames),
+          JSON.stringify(changesOnly(nextGames)),
         )
         setStorageError(null)
         setCanPersist(true)

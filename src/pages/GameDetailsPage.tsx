@@ -1,5 +1,7 @@
-import GamePreview from '../components/GamePreview'
-import { GAME_STATUS_LABELS, type TherapeuticGame } from '../types/game'
+import { GameArt } from '../components/GameCard'
+import { REVIEW_NOTICE } from '../data/games'
+import { ageLabel, launchHref, tryHref } from '../lib/launch'
+import type { TherapeuticGame } from '../types/game'
 
 function DetailTagList({ values }: { values: string[] }) {
   return (
@@ -13,11 +15,11 @@ function DetailTagList({ values }: { values: string[] }) {
   )
 }
 
-export default function GameDetailsPage({
-  game,
-}: {
-  game: TherapeuticGame
-}) {
+export default function GameDetailsPage({ game }: { game: TherapeuticGame }) {
+  const launch = launchHref(game)
+  const look = tryHref(game)
+  const solo = game.experience === 'emotion-explorer'
+
   return (
     <section className="details-page page-container">
       <nav aria-label="Breadcrumb" className="breadcrumbs">
@@ -30,100 +32,79 @@ export default function GameDetailsPage({
 
       <div className="details-intro pp-page-hero">
         <div>
-          <span className={`sample-status status-${game.status}`}>
-            {game.status === 'approved'
-              ? 'Approved status · fictional demo'
-              : `${GAME_STATUS_LABELS[game.status]} · prototype record`}
-          </span>
-          <h1>{game.title}</h1>
-          <p className="details-description">{game.description}</p>
+          <div className="details-title-row">
+            <GameArt game={game} />
+            <h1>{game.title}</h1>
+          </div>
+          <p className="details-description">{game.shortDescription}</p>
+          {game.otherTitles && game.otherTitles.length > 0 && (
+            <p className="details-other-titles">
+              Called {game.otherTitles.map((title) => `“${title}”`).join(' or ')} for other ages.
+            </p>
+          )}
         </div>
         <div className="details-actions">
-          <a className="primary-button" href={`#play/${game.id}`}>
-            Launch game preview <span aria-hidden="true">→</span>
-          </a>
-          <a className="secondary-button" href={`#share/${game.id}`}>
-            Sharing prototype
-          </a>
+          {launch ? (
+            <a className="primary-button" href={launch}>
+              {solo ? 'Play' : 'Use this activity'}
+            </a>
+          ) : (
+            <p className="details-no-launch">This one doesn’t have an activity to open yet.</p>
+          )}
+          {look && (
+            <a className="secondary-button" href={look}>
+              Look around first
+            </a>
+          )}
         </div>
       </div>
 
       <div className="details-grid">
         <div className="details-main-column">
-          <section aria-labelledby="preview-title" className="details-panel">
-            <div className="panel-heading">
-              <div>
-                <p className="eyebrow">Take a look inside</p>
-                <h2 id="preview-title">Game preview</h2>
-              </div>
-              <span className="preview-chip">Preview only</span>
-            </div>
-            <GamePreview game={game} />
-          </section>
+          {game.contents && game.contents.length > 0 && (
+            <section aria-labelledby="contents-title" className="details-panel">
+              <h2 id="contents-title">What’s inside</h2>
+              <ul className="details-contents">
+                {game.contents.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <p className="clinical-note">
+                {solo
+                  ? 'Played on one device. Progress is saved in that browser.'
+                  : 'Fill it in side by side on one screen, or start a live session and work on two. The wording changes to fit the child’s age group.'}
+              </p>
+            </section>
+          )}
 
-          <section
-            aria-labelledby="therapist-instructions-title"
-            className="details-panel therapist-instructions"
-          >
-            <p className="eyebrow">Facilitator notes</p>
-            <h2 id="therapist-instructions-title">Instructions for therapists</h2>
-            <ol>
+          <section aria-labelledby="therapist-instructions-title" className="details-panel therapist-instructions">
+            <h2 id="therapist-instructions-title">For the therapist</h2>
+            {game.description !== game.shortDescription && <p className="details-why">{game.description}</p>}
+            <ul>
               {game.therapistInstructions.map((instruction) => (
                 <li key={instruction}>{instruction}</li>
               ))}
-            </ol>
-            <p className="clinical-note">
-              These fictional instructions are examples for the prototype.
-              Review and adapt any activity before clinical use.
-            </p>
+            </ul>
+            <p className="clinical-note">{REVIEW_NOTICE}</p>
           </section>
         </div>
 
-        <aside aria-label="Game information" className="details-sidebar">
+        <aside aria-label="Activity information" className="details-sidebar">
           <section className="details-panel">
             <h2>At a glance</h2>
             <dl className="game-facts">
-              <div>
-                <dt>Category</dt>
-                <dd>{game.category ?? 'Therapeutic Activities'}</dd>
-              </div>
-              <div>
-                <dt>Estimated duration</dt>
-                <dd>{game.durationMinutes} minutes</dd>
-              </div>
-              <div>
-                <dt>Difficulty</dt>
-                <dd>{game.difficulty}</dd>
-              </div>
-              <div>
-                <dt>Play style</dt>
-                <dd>{game.playMode}</dd>
-              </div>
-              <div>
-                <dt>Format</dt>
-                <dd>{game.formats.join(' or ')}</dd>
-              </div>
+              <div><dt>Topic</dt><dd>{game.category ?? 'Therapeutic Activities'}</dd></div>
+              <div><dt>Ages</dt><dd>{ageLabel(game).replace('Ages ', '')}</dd></div>
+              <div><dt>Time</dt><dd>About {game.durationMinutes} minutes</dd></div>
+              <div><dt>Format</dt><dd>{game.formats.join(' or ')}</dd></div>
+              {game.approach && <div><dt>Approach</dt><dd>{game.approach}</dd></div>}
             </dl>
           </section>
-
-          <section className="details-panel">
-            <h2>Target age groups</h2>
-            <DetailTagList values={game.ageGroups} />
-          </section>
-
-          <section className="details-panel">
-            <h2>Therapeutic modalities</h2>
-            <DetailTagList values={game.modalities} />
-          </section>
-
           <section className="details-panel">
             <h2>Therapeutic goals</h2>
             <DetailTagList values={game.goals} />
           </section>
-
           <section className="details-panel">
-            <h2>Skills explored</h2>
-            <DetailTagList values={game.skills} />
+            <h2>Therapeutic modalities</h2>
+            <DetailTagList values={game.modalities} />
           </section>
         </aside>
       </div>

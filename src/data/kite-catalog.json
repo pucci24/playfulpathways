@@ -1,0 +1,2764 @@
+[
+ {
+  "id": "all-about-me",
+  "kiteId": "all-about-me",
+  "title": "All About Me",
+  "emoji": "🌟",
+  "accent": "#F28C28",
+  "category": "Getting to know you",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "About Me"
+  ],
+  "shortDescription": "Let’s get to know each other. Fill in the things you like!",
+  "description": "A low-pressure first-session activity that builds rapport and gives you a sense of the young person’s world.",
+  "approach": "Rapport building",
+  "modalities": [
+   "Play Therapy",
+   "Social-Emotional Learning"
+  ],
+  "goals": [
+   "Self-expression",
+   "Self-esteem",
+   "Communication"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Take turns and answer some yourself.",
+   "Light self-disclosure lowers pressure.",
+   "Notice what the child lights up about; those interests make good metaphors later."
+  ],
+  "clientInstructions": "Let’s get to know each other. Fill in the things you like!",
+  "contents": [
+   "I like to be called",
+   "Draw yourself",
+   "🎨 Favorite color",
+   "🍕 Favorite food",
+   "🐾 Favorite animal",
+   "🎮 Favorite game or toy",
+   "📺 Favorite show or book",
+   "💪 Something I’m good at",
+   "If I had three wishes…"
+  ]
+ },
+ {
+  "id": "family-animals",
+  "kiteId": "family-animals",
+  "title": "If My Family Were Animals",
+  "emoji": "🦁",
+  "accent": "#F28C28",
+  "category": "Getting to know you",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Imagine everyone in your family turned into an animal. Which animal would each person be, and why?",
+  "description": "Animals give children a safe distance for showing how they see each person and how the family fits together.",
+  "approach": "Play therapy (family play genogram)",
+  "modalities": [
+   "Play Therapy",
+   "Art-based intervention",
+   "Narrative Therapy"
+  ],
+  "goals": [
+   "Self-expression",
+   "Emotional expression",
+   "Communication"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)"
+  ],
+  "ages": "4–11",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Stay curious and don’t interpret out loud: “Tell me about the lion.” Notice who is close, far apart, big, small or missing. “Family” is whoever the child says it is."
+  ],
+  "clientInstructions": "Imagine everyone in your family turned into an animal. Which animal would each person be, and why?",
+  "contents": [
+   "My animal family",
+   "Who is who?",
+   "What do the animals like to do together?",
+   "What happens when the animals are upset with each other?"
+  ]
+ },
+ {
+  "id": "feelings-check-in",
+  "kiteId": "feelings-check-in",
+  "title": "Feelings Check-In",
+  "emoji": "🌡️",
+  "accent": "#E0559A",
+  "category": "Feelings and mood",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Pick the feelings that fit right now. Then show how big the feeling is.",
+  "description": "Naming and rating feelings makes them concrete and shows that feelings change size.",
+  "approach": "Emotion identification and scaling (CBT)",
+  "modalities": [
+   "Social-Emotional Learning",
+   "Psychoeducation"
+  ],
+  "goals": [
+   "Emotional identification",
+   "Emotional awareness"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 5,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Use at the start and end of a session to track shifts.",
+   "Feeling more than one thing at once is normal; say so out loud."
+  ],
+  "clientInstructions": "Pick the feelings that fit right now. Then show how big the feeling is.",
+  "contents": [
+   "Right now I feel… (pick as many as fit)",
+   "How big is the feeling?",
+   "What made me feel this way?",
+   "What could help?"
+  ]
+ },
+ {
+  "id": "feelings-faces",
+  "kiteId": "feelings-faces",
+  "title": "Feelings Faces",
+  "emoji": "🙂",
+  "accent": "#E0559A",
+  "category": "Feelings and mood",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Draw a face for each feeling, then finish the sentences.",
+  "description": "Recognizing feelings on faces, your own and other people’s, is an early building block of emotional literacy.",
+  "approach": "Emotion recognition",
+  "modalities": [
+   "Social-Emotional Learning",
+   "Psychoeducation"
+  ],
+  "goals": [
+   "Emotional identification",
+   "Emotional awareness"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)"
+  ],
+  "ages": "4–11",
+  "durationMinutes": 10,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Make the faces together in a mirror first, or take turns making a face for the other person to guess."
+  ],
+  "clientInstructions": "Draw a face for each feeling, then finish the sentences.",
+  "contents": [
+   "Draw the faces",
+   "Which feeling did I have most today?",
+   "😀 I feel happy when…",
+   "😢 I feel sad when…",
+   "😠 I feel mad when…",
+   "😨 I feel scared when…"
+  ]
+ },
+ {
+  "id": "weather-report",
+  "kiteId": "weather-report",
+  "title": "Feelings Weather Report",
+  "emoji": "🌦️",
+  "accent": "#E0559A",
+  "category": "Feelings and mood",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "Feelings Weather",
+   "Internal Weather Report"
+  ],
+  "shortDescription": "Feelings are like weather. They come, they change and they move along. What’s your forecast?",
+  "description": "Describing a feeling as weather gives some distance from it, makes room for mixed feelings and carries the idea that feelings pass.",
+  "approach": "Mindful check-in",
+  "modalities": [
+   "Mindfulness",
+   "Social-Emotional Learning"
+  ],
+  "goals": [
+   "Emotional identification",
+   "Emotional awareness",
+   "Emotional regulation"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 10,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Give your own weather first.",
+   "Any weather is fine, more than one is normal, and passing is always okay.",
+   "Reflect back their words rather than asking them to explain."
+  ],
+  "clientInstructions": "Feelings are like weather. They come, they change and they move along. What’s your forecast?",
+  "contents": [
+   "What’s the weather like inside? Pick as many as fit.",
+   "How strong is it?",
+   "Draw your sky",
+   "What might be shaping the forecast?",
+   "What could be your umbrella? One small thing that would make today easier."
+  ]
+ },
+ {
+  "id": "feelings-monster",
+  "kiteId": "feelings-monster",
+  "title": "Build a Feelings Monster",
+  "emoji": "👾",
+  "accent": "#E0559A",
+  "category": "Feelings and mood",
+  "kind": "Game",
+  "otherTitles": [
+   "Build a Feelings Creature"
+  ],
+  "shortDescription": "Build a monster for a feeling, or just because. You decide what it looks like and what it means.",
+  "description": "Turning a feeling into a character makes it something you can look at and talk to together, which is often easier than talking about it directly.",
+  "approach": "Externalizing through art and play",
+  "modalities": [
+   "Play Therapy",
+   "Art-based intervention",
+   "Narrative Therapy"
+  ],
+  "goals": [
+   "Emotional identification",
+   "Emotional expression",
+   "Creativity",
+   "Self-expression"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 20,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Let them choose every part and decide what it means.",
+   "Don’t interpret colors or features for them.",
+   "On two devices you can each work on different parts.",
+   "The questions are optional."
+  ],
+  "clientInstructions": "Build a monster for a feeling, or just because. You decide what it looks like and what it means.",
+  "contents": [
+   "A build-your-own monster",
+   "My monster’s name",
+   "What does it feel?",
+   "When does it show up?",
+   "What does it need from us?"
+  ]
+ },
+ {
+  "id": "body-map",
+  "kiteId": "body-map",
+  "title": "Where Do I Feel It?",
+  "emoji": "🧍",
+  "accent": "#E0559A",
+  "category": "Feelings and mood",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "Body Map"
+  ],
+  "shortDescription": "Feelings show up in our bodies. Pick a color for each feeling, then color where you feel it.",
+  "description": "Noticing body cues is the first step to catching a feeling early, before it gets big.",
+  "approach": "Body mapping and interoceptive awareness",
+  "modalities": [
+   "CBT",
+   "Psychoeducation",
+   "Mindfulness"
+  ],
+  "goals": [
+   "Emotional identification",
+   "Emotional awareness",
+   "Emotional regulation"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 10,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Ask, “When you feel worried, what happens in your tummy?",
+   "Your hands?",
+   "Your face?” Common answers: butterflies, a hot face, tight fists, a lump in the throat."
+  ],
+  "clientInstructions": "Feelings show up in our bodies. Pick a color for each feeling, then color where you feel it.",
+  "contents": [
+   "🔴 Red means",
+   "🟡 Yellow means",
+   "🔵 Blue means",
+   "🟢 Green means",
+   "Color where you feel it",
+   "What did I notice?"
+  ]
+ },
+ {
+  "id": "feelings-heart",
+  "kiteId": "feelings-heart",
+  "title": "My Feelings Heart",
+  "emoji": "💗",
+  "accent": "#E0559A",
+  "category": "Feelings and mood",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Pick a color for each feeling. Fill the heart to show how much of each feeling is inside you.",
+  "description": "The share of each color gives a picture of the child’s emotional world without needing many words.",
+  "approach": "Play therapy (color-your-heart technique)",
+  "modalities": [
+   "Art-based intervention",
+   "Play Therapy"
+  ],
+  "goals": [
+   "Emotional identification",
+   "Emotional expression",
+   "Emotional awareness"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)"
+  ],
+  "ages": "4–11",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Ask about the biggest and smallest parts.",
+   "Useful after big changes such as a move, a separation or a loss.",
+   "Repeat later to show change."
+  ],
+  "clientInstructions": "Pick a color for each feeling. Fill the heart to show how much of each feeling is inside you.",
+  "contents": [
+   "Color 1 is",
+   "Color 2 is",
+   "Color 3 is",
+   "Color 4 is",
+   "Color 5 is",
+   "Color 6 is",
+   "My heart",
+   "The story of my heart"
+  ]
+ },
+ {
+  "id": "mood-week",
+  "kiteId": "mood-week",
+  "title": "My Mood Week",
+  "emoji": "📅",
+  "accent": "#E0559A",
+  "category": "Feelings and mood",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "My Feelings Week",
+   "Mood Tracker"
+  ],
+  "shortDescription": "Each day, tap the face that matches your day.",
+  "description": "Between-session monitoring turns “I don’t know” into something you can look at together.",
+  "approach": "Mood monitoring",
+  "modalities": [
+   "CBT",
+   "Psychoeducation"
+  ],
+  "goals": [
+   "Emotional awareness",
+   "Depression"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 20,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Look for patterns: certain days, school versus weekends, before or after activities, sleep or visits."
+  ],
+  "clientInstructions": "Each day, tap the face that matches your day.",
+  "contents": [
+   "This week",
+   "My best moment this week",
+   "My hardest moment this week"
+  ]
+ },
+ {
+  "id": "activity-planner",
+  "kiteId": "activity-planner",
+  "title": "Feel-Good Plan",
+  "emoji": "🗓️",
+  "accent": "#E0559A",
+  "category": "Feelings and mood",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "Activity and Mood Planner"
+  ],
+  "shortDescription": "Doing fun or helpful things can lift our mood, even when we don’t feel like it at first. Let’s plan some!",
+  "description": "Behavioral activation schedules enjoyable, purposeful and social activities to break the cycle of withdrawal and low mood. It is a well-supported approach for adolescent depression.",
+  "approach": "Behavioral activation",
+  "modalities": [
+   "CBT"
+  ],
+  "goals": [
+   "Depression",
+   "Coping skills"
+  ],
+  "ageGroups": [
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "7–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Start small and specific (“walk the dog after school Tuesday”, not “exercise more”).",
+   "Mix enjoyment, accomplishment and connection.",
+   "Review the before and after ratings next session."
+  ],
+  "clientInstructions": "Doing fun or helpful things can lift our mood, even when we don’t feel like it at first. Let’s plan some!",
+  "contents": [
+   "Ideas I’d like to try",
+   "My plan",
+   "What I noticed"
+  ]
+ },
+ {
+  "id": "thoughts-feelings-actions",
+  "kiteId": "thoughts-feelings-actions",
+  "title": "Thoughts, Feelings, Actions",
+  "emoji": "🔺",
+  "accent": "#2E9BDB",
+  "category": "Thoughts",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "What we think, how we feel and what we do are all connected. Let’s look at one moment.",
+  "description": "Introduces the cognitive model: changing a thought can change the feeling and the action.",
+  "approach": "CBT cognitive triangle",
+  "modalities": [
+   "CBT",
+   "Psychoeducation"
+  ],
+  "goals": [
+   "Emotional awareness",
+   "Anxiety management",
+   "Depression"
+  ],
+  "ageGroups": [
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "7–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Practice first with a neutral or happy event before a hard one.",
+   "The second half shows how a different thought leads somewhere new."
+  ],
+  "clientInstructions": "What we think, how we feel and what we do are all connected. Let’s look at one moment.",
+  "contents": [
+   "What happened?",
+   "💭 What I thought",
+   "❤️ How I felt",
+   "🏃 What I did",
+   "💡 Another thought I could have",
+   "How might I feel then?",
+   "What might I do then?"
+  ]
+ },
+ {
+  "id": "thought-detective",
+  "kiteId": "thought-detective",
+  "title": "Thought Detective",
+  "emoji": "🔍",
+  "accent": "#2E9BDB",
+  "category": "Thoughts",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "Thought Record"
+  ],
+  "shortDescription": "Some thoughts play tricks on us. Let’s investigate one like a detective.",
+  "description": "Teaches young people to treat thoughts as guesses to check. Kids get playful names for common thinking traps; teens get the standard names for cognitive distortions.",
+  "approach": "Cognitive restructuring (CBT)",
+  "modalities": [
+   "CBT"
+  ],
+  "goals": [
+   "Anxiety management",
+   "Depression",
+   "Coping skills",
+   "Problem-solving"
+  ],
+  "ageGroups": [
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "7–17",
+  "durationMinutes": 20,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Gather evidence on both sides before writing a new thought.",
+   "Aim for a balanced thought, not just a positive one, then re-rate belief in the original thought."
+  ],
+  "clientInstructions": "Some thoughts play tricks on us. Let’s investigate one like a detective.",
+  "contents": [
+   "🗯️ The thought I’m investigating",
+   "How much do I believe it?",
+   "Is it a thinking trap?",
+   "Clues it’s true",
+   "Clues it’s not true",
+   "🧩 A more helpful thought",
+   "How much do I believe the old thought now?"
+  ]
+ },
+ {
+  "id": "helpful-unhelpful",
+  "kiteId": "helpful-unhelpful",
+  "title": "Helpful or Unhelpful?",
+  "emoji": "👍",
+  "accent": "#2E9BDB",
+  "category": "Thoughts",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "Helpful or Unhelpful Self-Talk"
+  ],
+  "shortDescription": "The things we say to ourselves can help us or hold us back. Sort each one!",
+  "description": "Sorting ready-made statements is an easy entry point to noticing self-talk before working with the young person’s own thoughts.",
+  "approach": "Self-talk (CBT)",
+  "modalities": [
+   "CBT"
+  ],
+  "goals": [
+   "Anxiety management",
+   "Depression",
+   "Self-esteem"
+  ],
+  "ageGroups": [
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "7–17",
+  "durationMinutes": 10,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "There are no trick answers.",
+   "Ask what makes a thought helpful: it’s kind, realistic and points toward action.",
+   "Finish with one of their own thoughts."
+  ],
+  "clientInstructions": "The things we say to ourselves can help us or hold us back. Sort each one!",
+  "contents": [
+   "Helpful or unhelpful?",
+   "An unhelpful thing I sometimes tell myself",
+   "A helpful thing I could say instead"
+  ]
+ },
+ {
+  "id": "problem-solver",
+  "kiteId": "problem-solver",
+  "title": "Problem Solver",
+  "emoji": "🧩",
+  "accent": "#2E9BDB",
+  "category": "Thoughts",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Big problems get smaller when we take them one step at a time.",
+  "description": "Builds a repeatable sequence for tackling problems instead of reacting.",
+  "approach": "Problem-solving skills training",
+  "modalities": [
+   "CBT",
+   "Social-Emotional Learning"
+  ],
+  "goals": [
+   "Problem-solving",
+   "Coping skills"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Encourage silly ideas during brainstorming; quantity before quality.",
+   "Plan a check-in next session to review how it went."
+  ],
+  "clientInstructions": "Big problems get smaller when we take them one step at a time.",
+  "contents": [
+   "1. What’s the problem?",
+   "2. Brainstorm ideas (silly ones count)",
+   "3. The idea I’ll try",
+   "4. When and how I’ll try it",
+   "5. How did it go?",
+   "What I learned"
+  ]
+ },
+ {
+  "id": "worry-monster",
+  "kiteId": "worry-monster",
+  "title": "My Worry Monster",
+  "emoji": "👾",
+  "accent": "#7C5CE0",
+  "category": "Worries and bravery",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "Talking Back to Worry"
+  ],
+  "shortDescription": "Worries can act like a bossy little monster. Draw yours, give it a name and practice talking back.",
+  "description": "Naming the worry separates it from the young person (“the problem is the problem”) and builds a sense of control.",
+  "approach": "Externalizing (narrative therapy, CBT for anxiety)",
+  "modalities": [
+   "Narrative Therapy",
+   "CBT",
+   "Art-based intervention"
+  ],
+  "goals": [
+   "Anxiety management",
+   "Emotional expression",
+   "Coping skills"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Practice “bossing back” out loud, using a silly voice for the monster.",
+   "Track its size over weeks as the child gets braver."
+  ],
+  "clientInstructions": "Worries can act like a bossy little monster. Draw yours, give it a name and practice talking back.",
+  "contents": [
+   "My worry monster",
+   "My worry monster’s name",
+   "What does it whisper to me?",
+   "What I can say back to it",
+   "How big is it today?"
+  ]
+ },
+ {
+  "id": "problem-size",
+  "kiteId": "problem-size",
+  "title": "How Big Is My Problem?",
+  "emoji": "📏",
+  "accent": "#7C5CE0",
+  "category": "Worries and bravery",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Problems come in different sizes. Our reactions can match the size of the problem.",
+  "description": "Helps children match the size of their reaction to the actual size of a problem.",
+  "approach": "Emotional calibration",
+  "modalities": [
+   "Social-Emotional Learning",
+   "CBT"
+  ],
+  "goals": [
+   "Emotional regulation",
+   "Problem-solving",
+   "Impulse control"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)"
+  ],
+  "ages": "4–11",
+  "durationMinutes": 10,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Talk about mismatches without shaming.",
+   "Big feelings are valid; the goal is choosing a response that fits."
+  ],
+  "clientInstructions": "Problems come in different sizes. Our reactions can match the size of the problem.",
+  "contents": [
+   "My problem",
+   "How big is it really?",
+   "How big was my reaction?",
+   "A reaction that would match the problem",
+   "Who could help?"
+  ]
+ },
+ {
+  "id": "circles-of-control",
+  "kiteId": "circles-of-control",
+  "title": "Circles of Control",
+  "emoji": "⭕",
+  "accent": "#7C5CE0",
+  "category": "Worries and bravery",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Some things we can control and some we can’t. Sort your worries into the circles.",
+  "description": "Reduces rumination by moving energy toward what the young person can actually change.",
+  "approach": "Locus of control (CBT, ACT)",
+  "modalities": [
+   "CBT",
+   "ACT"
+  ],
+  "goals": [
+   "Anxiety management",
+   "Coping skills",
+   "Resilience"
+  ],
+  "ageGroups": [
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "7–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Inside: my choices, my effort, my words, how I treat others.",
+   "Outside: the weather, other people’s choices, the past.",
+   "Write or draw in the circles."
+  ],
+  "clientInstructions": "Some things we can control and some we can’t. Sort your worries into the circles.",
+  "contents": [
+   "Write or draw in the circles",
+   "✅ I can control",
+   "🌧️ I can’t control",
+   "One thing in my circle I’ll work on this week"
+  ]
+ },
+ {
+  "id": "brave-ladder",
+  "kiteId": "brave-ladder",
+  "title": "My Brave Ladder",
+  "emoji": "🪜",
+  "accent": "#7C5CE0",
+  "category": "Worries and bravery",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "My Brave Steps",
+   "Facing Fears Ladder"
+  ],
+  "shortDescription": "Big fears can be climbed one step at a time. Easiest step at the bottom, hardest at the top.",
+  "description": "A fear hierarchy for graded exposure, the core of CBT for anxiety.",
+  "approach": "Graded exposure (CBT for anxiety)",
+  "modalities": [
+   "CBT"
+  ],
+  "goals": [
+   "Anxiety management",
+   "Resilience"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 20,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Deep dive",
+  "therapistInstructions": [
+   "Build it together and rate each step 0–10.",
+   "Start practicing where worry is around 3–4 and repeat a step until worry drops.",
+   "Check off steps as they are mastered."
+  ],
+  "clientInstructions": "Big fears can be climbed one step at a time. Easiest step at the bottom, hardest at the top.",
+  "contents": [
+   "🏆 My big brave goal",
+   "My steps (hardest at the top)",
+   "How I’ll celebrate"
+  ]
+ },
+ {
+  "id": "worry-time",
+  "kiteId": "worry-time",
+  "title": "The Worry Jar",
+  "emoji": "🫙",
+  "accent": "#7C5CE0",
+  "category": "Worries and bravery",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "Worry Time"
+  ],
+  "shortDescription": "Worries like to show up all day long. Put them in the jar, and only open it at Worry Time!",
+  "description": "Setting worry aside for a short, planned time weakens the habit of worrying all day and separates problems that can be solved from ones that can’t.",
+  "approach": "Worry postponement (CBT)",
+  "modalities": [
+   "CBT"
+  ],
+  "goals": [
+   "Anxiety management",
+   "Coping skills"
+  ],
+  "ageGroups": [
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "7–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Pick the same 10 to 15 minutes each day, not right before bed.",
+   "When a worry shows up early, note it and come back to it at Worry Time.",
+   "Many worries feel smaller by then, which is worth pointing out."
+  ],
+  "clientInstructions": "Worries like to show up all day long. Put them in the jar, and only open it at Worry Time!",
+  "contents": [
+   "Draw or write your worries in the jar",
+   "Worries in my jar",
+   "My Worry Time is at",
+   "Where I’ll do it",
+   "When a worry pops up early, I’ll tell it…",
+   "What happened to my worries by Worry Time?"
+  ]
+ },
+ {
+  "id": "anger-iceberg",
+  "kiteId": "anger-iceberg",
+  "title": "The Anger Iceberg",
+  "emoji": "🧊",
+  "accent": "#E5484D",
+  "category": "Anger and big feelings",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Anger is often the tip of the iceberg. Underneath, other feelings can be hiding.",
+  "description": "Helps young people look underneath anger to the softer feelings driving it, which are easier for others to respond to.",
+  "approach": "Anger as a secondary emotion",
+  "modalities": [
+   "CBT",
+   "Psychoeducation"
+  ],
+  "goals": [
+   "Anger management",
+   "Emotional awareness",
+   "Emotional identification"
+  ],
+  "ageGroups": [
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "7–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Use a recent angry moment.",
+   "Write or draw what people saw above the water, then explore what was hiding below."
+  ],
+  "clientInstructions": "Anger is often the tip of the iceberg. Underneath, other feelings can be hiding.",
+  "contents": [
+   "My iceberg",
+   "Above the water: what people see when I’m angry",
+   "Under the water: feelings that might be hiding",
+   "One hidden feeling I could talk about"
+  ]
+ },
+ {
+  "id": "anger-volcano",
+  "kiteId": "anger-volcano",
+  "title": "My Anger Volcano",
+  "emoji": "🌋",
+  "accent": "#E5484D",
+  "category": "Anger and big feelings",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Anger can build up like a volcano. Let’s find out what makes yours rumble and how to cool it down.",
+  "description": "Maps the cycle of trigger, body warning signs and eruption so the child can catch anger early.",
+  "approach": "Anger management: triggers and warning signs",
+  "modalities": [
+   "CBT",
+   "Psychoeducation"
+  ],
+  "goals": [
+   "Anger management",
+   "Emotional regulation",
+   "Emotional awareness"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)"
+  ],
+  "ages": "4–11",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Practice the cool-down strategies when calm, so they are ready when needed.",
+   "Color the volcano to show how full it gets."
+  ],
+  "clientInstructions": "Anger can build up like a volcano. Let’s find out what makes yours rumble and how to cool it down.",
+  "contents": [
+   "My volcano",
+   "What makes my volcano rumble?",
+   "Warning signs in my body",
+   "Ways to cool down before it erupts"
+  ]
+ },
+ {
+  "id": "turtle-time",
+  "kiteId": "turtle-time",
+  "title": "Turtle Time",
+  "emoji": "🐢",
+  "accent": "#E5484D",
+  "category": "Anger and big feelings",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Turtles tuck into their shells to stay safe. You can do the same when a big feeling hits.",
+  "description": "A simple, physical self-calming routine widely taught to young children in social-emotional programs. Children recognize the feeling, stop their body, tuck in and breathe, then come out to choose a solution.",
+  "approach": "Turtle technique (self-regulation)",
+  "modalities": [
+   "Social-Emotional Learning"
+  ],
+  "goals": [
+   "Anger management",
+   "Impulse control",
+   "Emotional regulation"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)"
+  ],
+  "ages": "4–11",
+  "durationMinutes": 10,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Practice the steps when the child is calm, many times, before expecting them in a hard moment.",
+   "Act it out with a stuffed turtle and praise every attempt."
+  ],
+  "clientInstructions": "Turtles tuck into their shells to stay safe. You can do the same when a big feeling hits.",
+  "contents": [
+   "Turtle steps (check each one as we practice)",
+   "A breathing guide",
+   "Draw your turtle in its shell",
+   "When can I use Turtle Time?"
+  ]
+ },
+ {
+  "id": "wise-mind",
+  "kiteId": "wise-mind",
+  "title": "Wise Mind",
+  "emoji": "🧭",
+  "accent": "#E5484D",
+  "category": "Anger and big feelings",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Emotion mind runs on feelings. Reasonable mind runs on facts. Wise mind is where they overlap: it knows what you feel and what makes sense.",
+  "description": "Wise mind is a core DBT mindfulness idea and a foundation for the other skills: making decisions from the overlap of emotion and reason, not from either alone.",
+  "approach": "DBT mindfulness skills",
+  "modalities": [
+   "DBT"
+  ],
+  "goals": [
+   "Emotional regulation",
+   "Distress tolerance",
+   "Impulse control"
+  ],
+  "ageGroups": [
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "12–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Use a real recent decision or conflict.",
+   "Validate the emotion mind view before looking for the wise mind answer; both other minds have something useful to say."
+  ],
+  "clientInstructions": "Emotion mind runs on feelings. Reasonable mind runs on facts. Wise mind is where they overlap: it knows what you feel and what makes sense.",
+  "contents": [
+   "Fill in the circles (optional)",
+   "The situation",
+   "🔥 Emotion mind says…",
+   "🧊 Reasonable mind says…",
+   "🧭 Wise mind says…",
+   "Ways I can find wise mind"
+  ]
+ },
+ {
+  "id": "stoplight",
+  "kiteId": "stoplight",
+  "title": "Stop, Think, Go",
+  "emoji": "🚦",
+  "accent": "#E5484D",
+  "category": "Anger and big feelings",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "When you want to do something fast, picture a traffic light: stop, think of your choices, then go with a good one.",
+  "description": "A short, visual script puts a pause between an urge and an action. It suits children who act first and think later.",
+  "approach": "Impulse control (self-instruction training)",
+  "modalities": [
+   "Social-Emotional Learning",
+   "CBT"
+  ],
+  "goals": [
+   "Impulse control",
+   "Problem-solving",
+   "Anger management"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)"
+  ],
+  "ages": "4–11",
+  "durationMinutes": 10,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Play it with your whole bodies first, like Red Light, Green Light.",
+   "Then use a real moment from this week.",
+   "At home, a grown-up can just say “yellow light.”"
+  ],
+  "clientInstructions": "When you want to do something fast, picture a traffic light: stop, think of your choices, then go with a good one.",
+  "contents": [
+   "Color the lights and draw what you do at each one",
+   "🔴 Stop: how I stop my body",
+   "🟡 Think: what happened, and what did I want to do?",
+   "🟡 What could I do?",
+   "🟢 Go: the choice I’ll try"
+  ]
+ },
+ {
+  "id": "opposite-action",
+  "kiteId": "opposite-action",
+  "title": "Opposite Action",
+  "emoji": "🔄",
+  "accent": "#E5484D",
+  "category": "Anger and big feelings",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Every emotion comes with an urge. When acting on the urge would make things worse, doing the opposite, all the way, can turn the feeling down.",
+  "description": "Opposite action is a DBT emotion regulation skill for times when an emotion doesn’t fit the facts, or when acting on it isn’t effective.",
+  "approach": "DBT emotion regulation",
+  "modalities": [
+   "DBT"
+  ],
+  "goals": [
+   "Emotional regulation",
+   "Distress tolerance"
+  ],
+  "ageGroups": [
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "12–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Check the facts first.",
+   "If the emotion fits and the urge would help (leaving real danger, for example), act on it or solve the problem instead.",
+   "Practice with a mild emotion before a strong one, and rate it before and after."
+  ],
+  "clientInstructions": "Every emotion comes with an urge. When acting on the urge would make things worse, doing the opposite, all the way, can turn the feeling down.",
+  "contents": [
+   "What happened",
+   "The emotion",
+   "What it makes me want to do",
+   "How strong is it now?",
+   "If I act on the urge, will it help in the long run?",
+   "The opposite of the urge would be",
+   "Doing it all the way (face, voice, posture, words)",
+   "How strong is it after?"
+  ]
+ },
+ {
+  "id": "stress-bucket",
+  "kiteId": "stress-bucket",
+  "title": "My Stress Bucket",
+  "emoji": "🪣",
+  "accent": "#3FA45B",
+  "category": "Calm and coping",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Stress fills us up like water in a bucket. Coping skills are like taps that let some out before it overflows.",
+  "description": "A visual model of stress and coping that normalizes overwhelm and makes the case for regular coping, not just crisis coping.",
+  "approach": "Stress-vulnerability (stress bucket) model",
+  "modalities": [
+   "CBT",
+   "Psychoeducation"
+  ],
+  "goals": [
+   "Coping skills",
+   "Anxiety management",
+   "Emotional awareness"
+  ],
+  "ageGroups": [
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "7–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Draw stressors as water and coping as taps.",
+   "Talk about which taps work quickly and which take longer, and which “taps” are unhelpful (they empty the bucket but refill it later)."
+  ],
+  "clientInstructions": "Stress fills us up like water in a bucket. Coping skills are like taps that let some out before it overflows.",
+  "contents": [
+   "My bucket",
+   "💧 What fills my bucket",
+   "🚰 Taps that let it out",
+   "How I know my bucket is getting full"
+  ]
+ },
+ {
+  "id": "coping-toolbox",
+  "kiteId": "coping-toolbox",
+  "title": "My Coping Toolbox",
+  "emoji": "🧰",
+  "accent": "#3FA45B",
+  "category": "Calm and coping",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "My Calm-Down Choices",
+   "My Coping Toolkit"
+  ],
+  "shortDescription": "Check the tools that help you feel better. Add your own!",
+  "description": "Builds a personal menu of coping skills across body, mind and connection.",
+  "approach": "Coping skills",
+  "modalities": [
+   "CBT",
+   "Psychoeducation"
+  ],
+  "goals": [
+   "Coping skills",
+   "Emotional regulation"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Try a few in session so the young person knows what each feels like.",
+   "Print a copy for the fridge, backpack or phone photo."
+  ],
+  "clientInstructions": "Check the tools that help you feel better. Add your own!",
+  "contents": [
+   "🌬️ Calm my body",
+   "🤸 Move my body",
+   "🧩 Distract my mind",
+   "💛 Connect",
+   "⭐ My top three tools"
+  ]
+ },
+ {
+  "id": "coping-bingo",
+  "kiteId": "coping-bingo",
+  "title": "Coping Skills Bingo",
+  "emoji": "🎯",
+  "accent": "#3FA45B",
+  "category": "Calm and coping",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Try coping skills this week and mark each one you use. Get four in a row for BINGO!",
+  "description": "Turns between-session practice into a game, which boosts follow-through and helps the young person find which skills actually work.",
+  "approach": "Coping skills practice",
+  "modalities": [
+   "CBT",
+   "Social-Emotional Learning"
+  ],
+  "goals": [
+   "Coping skills",
+   "Emotional regulation"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 20,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Introduce in session and try one or two squares together.",
+   "Review next session: which helped most, and when?"
+  ],
+  "clientInstructions": "Try coping skills this week and mark each one you use. Get four in a row for BINGO!",
+  "contents": [
+   "My bingo card",
+   "The skill that helped most"
+  ]
+ },
+ {
+  "id": "five-senses",
+  "kiteId": "five-senses",
+  "title": "5-4-3-2-1 Senses",
+  "emoji": "🖐️",
+  "accent": "#3FA45B",
+  "category": "Calm and coping",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "When worries take over, your senses can bring you back to right now.",
+  "description": "Anchors attention in the present through the senses. Helpful for anxiety, panic and zoning out.",
+  "approach": "Grounding (mindfulness)",
+  "modalities": [
+   "Mindfulness",
+   "DBT",
+   "Trauma-Informed Interventions"
+  ],
+  "goals": [
+   "Anxiety management",
+   "Distress tolerance",
+   "Relaxation"
+  ],
+  "ageGroups": [
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "7–17",
+  "durationMinutes": 5,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Do it aloud together the first time.",
+   "Then practice so the young person can use it on their own."
+  ],
+  "clientInstructions": "When worries take over, your senses can bring you back to right now.",
+  "contents": [
+   "👀 5 things I can see",
+   "✋ 4 things I can feel",
+   "👂 3 things I can hear",
+   "👃 2 things I can smell",
+   "👅 1 thing I can taste",
+   "How calm do I feel now?"
+  ]
+ },
+ {
+  "id": "balloon-breathing",
+  "kiteId": "balloon-breathing",
+  "title": "Balloon Breathing",
+  "emoji": "🎈",
+  "accent": "#3FA45B",
+  "category": "Calm and coping",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "Paced Breathing"
+  ],
+  "shortDescription": "Breathe in slowly to fill your balloon belly. Breathe out even slower to let it go.",
+  "description": "Slow belly breathing with a longer out-breath activates the body’s calming response.",
+  "approach": "Diaphragmatic breathing",
+  "modalities": [
+   "Mindfulness"
+  ],
+  "goals": [
+   "Relaxation",
+   "Anxiety management",
+   "Emotional regulation"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 5,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Rate before and after so the young person sees the difference.",
+   "Five breaths is plenty.",
+   "A hand on the belly helps them feel it rise."
+  ],
+  "clientInstructions": "Breathe in slowly to fill your balloon belly. Breathe out even slower to let it go.",
+  "contents": [
+   "How calm am I before?",
+   "A breathing guide",
+   "How calm am I after?",
+   "When could I use balloon breathing?"
+  ]
+ },
+ {
+  "id": "reset-station",
+  "kiteId": "reset-station",
+  "title": "Reset Station",
+  "emoji": "🧭",
+  "accent": "#3FA45B",
+  "category": "Calm and coping",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "Reset Menu"
+  ],
+  "shortDescription": "Build your own menu of ways to pause when things feel like too much. Try one, then keep it, change it or skip it.",
+  "description": "Choosing from several grounding options builds a sense of control, and trying them while calm makes them easier to reach for later.",
+  "approach": "Grounding and distress tolerance",
+  "modalities": [
+   "DBT",
+   "Mindfulness",
+   "Trauma-Informed Interventions"
+  ],
+  "goals": [
+   "Emotional regulation",
+   "Distress tolerance",
+   "Impulse control",
+   "Coping skills"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 8,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Offer each option as a choice.",
+   "Nobody has to close their eyes, focus on their body or use a particular one.",
+   "If something feels uncomfortable, stop and pick another.",
+   "Ask which they’d like to remember, not which they promise to use."
+  ],
+  "clientInstructions": "Build your own menu of ways to pause when things feel like too much. Try one, then keep it, change it or skip it.",
+  "contents": [
+   "How much is it right now?",
+   "Try some out. Which ones are for you?",
+   "One of my own",
+   "How much is it after trying a few?",
+   "Where could my reset station be?"
+  ]
+ },
+ {
+  "id": "safe-place",
+  "kiteId": "safe-place",
+  "title": "My Safe Place",
+  "emoji": "🏝️",
+  "accent": "#3FA45B",
+  "category": "Calm and coping",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "My Calm Place"
+  ],
+  "shortDescription": "Imagine a place where you feel safe and calm. It can be real or made up.",
+  "description": "A calm-place image the young person can return to when stressed, used widely in trauma-informed work.",
+  "approach": "Calm-place imagery",
+  "modalities": [
+   "Trauma-Informed Interventions",
+   "Mindfulness"
+  ],
+  "goals": [
+   "Relaxation",
+   "Distress tolerance",
+   "Coping skills"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Build rich sensory detail, then pair it with a cue word they can say to call the place up."
+  ],
+  "clientInstructions": "Imagine a place where you feel safe and calm. It can be real or made up.",
+  "contents": [
+   "Draw your place",
+   "👀 I see",
+   "👂 I hear",
+   "👃 I smell",
+   "✋ I feel",
+   "😋 I taste",
+   "A word that takes me there"
+  ]
+ },
+ {
+  "id": "muscle-squeeze",
+  "kiteId": "muscle-squeeze",
+  "title": "Squeeze and Let Go",
+  "emoji": "✊",
+  "accent": "#3FA45B",
+  "category": "Calm and coping",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "Muscle Relaxation"
+  ],
+  "shortDescription": "Tight muscles and calm feelings don’t go together. Squeeze each part, then let it go loose like a noodle.",
+  "description": "Tensing and releasing muscle groups lowers physical tension and helps young people notice tightness early.",
+  "approach": "Progressive muscle relaxation",
+  "modalities": [
+   "Mindfulness",
+   "CBT"
+  ],
+  "goals": [
+   "Relaxation",
+   "Anxiety management"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 5,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Do it along with them.",
+   "Squeeze at about three-quarters strength, never so hard it hurts, and skip any part that’s sore or injured.",
+   "Point out the difference between tight and loose.",
+   "It works well before bed."
+  ],
+  "clientInstructions": "Tight muscles and calm feelings don’t go together. Squeeze each part, then let it go loose like a noodle.",
+  "contents": [
+   "How relaxed is my body before?",
+   "Timed steps to follow together",
+   "How relaxed is my body after?",
+   "Where does my body get tight when I’m stressed?"
+  ]
+ },
+ {
+  "id": "bedtime-plan",
+  "kiteId": "bedtime-plan",
+  "title": "My Bedtime Plan",
+  "emoji": "🌙",
+  "accent": "#3FA45B",
+  "category": "Calm and coping",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "My Bedtime Steps",
+   "Sleep Reset"
+  ],
+  "shortDescription": "Sleep makes feelings, thinking and playing easier. Build a wind-down plan your body can learn.",
+  "description": "A steady wind-down routine cues sleep and leaves less room for bedtime worries. The American Academy of Sleep Medicine recommends 9 to 12 hours at ages 6 to 12.",
+  "approach": "Healthy sleep habits (behavioral sleep support)",
+  "modalities": [
+   "CBT",
+   "Psychoeducation"
+  ],
+  "goals": [
+   "Relaxation",
+   "Coping skills"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Include a caregiver, since routines need the household’s help.",
+   "Change one or two things at a time.",
+   "If snoring, nightmares that keep coming back, or long nights awake continue, suggest a visit to the doctor."
+  ],
+  "clientInstructions": "Sleep makes feelings, thinking and playing easier. Build a wind-down plan your body can learn.",
+  "contents": [
+   "Steps for my wind-down",
+   "I start winding down at",
+   "Lights out at",
+   "If I can’t sleep, I’ll…",
+   "My sleep week"
+  ]
+ },
+ {
+  "id": "sensory-likes",
+  "kiteId": "sensory-likes",
+  "title": "What My Body Likes",
+  "emoji": "🎧",
+  "accent": "#3FA45B",
+  "category": "Calm and coping",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "My Sensory Profile"
+  ],
+  "shortDescription": "Everybody’s body likes different sounds, lights and feelings. There are no wrong answers.",
+  "description": "Naming sensory likes and limits helps explain some meltdowns and shutdowns, and gives the young person words to ask for a change.",
+  "approach": "Sensory preferences (neurodiversity-affirming)",
+  "modalities": [
+   "Psychoeducation",
+   "Social-Emotional Learning"
+  ],
+  "goals": [
+   "Emotional regulation",
+   "Emotional awareness",
+   "Coping skills"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 10,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Take every answer as information, not something to fix.",
+   "Turn “too much” items into small supports at home or school.",
+   "An occupational therapist can help if these get in the way of daily life."
+  ],
+  "clientInstructions": "Everybody’s body likes different sounds, lights and feelings. There are no wrong answers.",
+  "contents": [
+   "How does each one feel?",
+   "What helps when it’s too much?",
+   "What I can say when it’s too much"
+  ]
+ },
+ {
+  "id": "my-day",
+  "kiteId": "my-day",
+  "title": "My Routine Chart",
+  "emoji": "🗒️",
+  "accent": "#3FA45B",
+  "category": "Calm and coping",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "My Day"
+  ],
+  "shortDescription": "Pick a tricky part of the day and break it into steps. Check them off each day.",
+  "description": "A visible routine takes the place of repeated reminders. It lowers arguments and helps children with worry, ADHD or autism know what comes next.",
+  "approach": "Visual schedules (behavioral support)",
+  "modalities": [
+   "Social-Emotional Learning",
+   "Psychoeducation"
+  ],
+  "goals": [
+   "Emotional regulation",
+   "Coping skills"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)"
+  ],
+  "ages": "4–11",
+  "durationMinutes": 10,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Choose one part of the day, such as mornings.",
+   "Keep steps short and in order, and let the child choose some.",
+   "Praise the effort as it happens.",
+   "Print it, or start a fresh copy each week."
+  ],
+  "clientInstructions": "Pick a tricky part of the day and break it into steps. Check them off each day.",
+  "contents": [
+   "Which part of the day?",
+   "My steps",
+   "When my steps are done, I get to…",
+   "The trickiest step, and what could help"
+  ]
+ },
+ {
+  "id": "friendship",
+  "kiteId": "friendship",
+  "title": "Being a Good Friend",
+  "emoji": "🤝",
+  "accent": "#C04ABC",
+  "category": "Friends and relationships",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "Green Flags, Red Flags"
+  ],
+  "shortDescription": "Being a good friend takes practice. Let’s look at what good friends do.",
+  "description": "Concrete friendship behaviors give children something to practice, and the sorting builds perspective taking.",
+  "approach": "Social skills",
+  "modalities": [
+   "Social-Emotional Learning"
+  ],
+  "goals": [
+   "Social skills",
+   "Communication"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Role-play one or two situations.",
+   "Ask how the other person might feel."
+  ],
+  "clientInstructions": "Being a good friend takes practice. Let’s look at what good friends do.",
+  "contents": [
+   "Things good friends do",
+   "Kind or unkind?",
+   "Draw you and a friend",
+   "A friend I’d like to get to know better"
+  ]
+ },
+ {
+  "id": "dear-man",
+  "kiteId": "dear-man",
+  "title": "DEAR MAN: Asking for What I Need",
+  "emoji": "💬",
+  "accent": "#C04ABC",
+  "category": "Friends and relationships",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "A script for asking for something, or saying no, while keeping the relationship and your self-respect. Plan it here, then practice it out loud.",
+  "description": "DEAR MAN is a DBT interpersonal effectiveness skill. It structures requests and refusals so teens can advocate for themselves calmly.",
+  "approach": "DBT interpersonal effectiveness",
+  "modalities": [
+   "DBT"
+  ],
+  "goals": [
+   "Communication",
+   "Boundaries"
+  ],
+  "ageGroups": [
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "12–17",
+  "durationMinutes": 20,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Pick a real, moderate-stakes situation (a curfew, a group project, a friend).",
+   "Script each step, then role-play it, swapping who plays whom."
+  ],
+  "clientInstructions": "A script for asking for something, or saying no, while keeping the relationship and your self-respect. Plan it here, then practice it out loud.",
+  "contents": [
+   "Who I’m talking to",
+   "What I want from this conversation",
+   "D: Describe the situation (just the facts)",
+   "E: Express how I feel (“I feel…”)",
+   "A: Ask clearly, or say no clearly",
+   "R: Reinforce (why it’s good for them too)",
+   "M: Stay mindful (what I’ll do if it goes off topic)",
+   "A: Appear confident (how I’ll stand and sound)",
+   "N: Negotiate (what I could offer or accept)"
+  ]
+ },
+ {
+  "id": "i-messages",
+  "kiteId": "i-messages",
+  "title": "I-Messages",
+  "emoji": "🗣️",
+  "accent": "#C04ABC",
+  "category": "Friends and relationships",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "“You always…” can start a fight. “I feel…” helps people listen. Let’s build one!",
+  "description": "I-messages give a simple frame for saying what you feel and need without blaming, which lowers conflict at home and with peers.",
+  "approach": "Assertive communication",
+  "modalities": [
+   "Social-Emotional Learning"
+  ],
+  "goals": [
+   "Communication",
+   "Social skills",
+   "Anger management"
+  ],
+  "ageGroups": [
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "7–17",
+  "durationMinutes": 10,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Practice with a small, real irritation.",
+   "Say it aloud, then swap roles so they hear how each version lands.",
+   "Watch for a hidden “you” (“I feel like you’re being mean”)."
+  ],
+  "clientInstructions": "“You always…” can start a fight. “I feel…” helps people listen. Let’s build one!",
+  "contents": [
+   "Easy to hear, or starts a fight?",
+   "💗 I feel…",
+   "📍 when…",
+   "💭 because…",
+   "🙏 I would like…",
+   "Who I could say it to, and a good time",
+   "How did it go?"
+  ]
+ },
+ {
+  "id": "my-space",
+  "kiteId": "my-space",
+  "title": "My Space Bubble",
+  "emoji": "🫧",
+  "accent": "#C04ABC",
+  "category": "Friends and relationships",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "My Boundaries"
+  ],
+  "shortDescription": "Everyone has a space bubble. Some people get hugs, some get high fives, some just get a wave. You decide.",
+  "description": "Clear language about personal space, consent and safe adults supports social skills and helps protect children.",
+  "approach": "Personal space and body safety",
+  "modalities": [
+   "Social-Emotional Learning",
+   "Psychoeducation"
+  ],
+  "goals": [
+   "Boundaries",
+   "Social skills",
+   "Communication"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Practice saying no and hearing no.",
+   "Different families have different customs, so ask rather than assume.",
+   "If a child tells you about unsafe touch, stay calm, believe them, don’t press for details, and follow your reporting duties."
+  ],
+  "clientInstructions": "Everyone has a space bubble. Some people get hugs, some get high fives, some just get a wave. You decide.",
+  "contents": [
+   "Write or draw who goes in each circle",
+   "Okay, or not okay?",
+   "What I can say when someone gets too close",
+   "Grown-ups I can tell if something doesn’t feel right"
+  ]
+ },
+ {
+  "id": "big-changes",
+  "kiteId": "big-changes",
+  "title": "Changes in My Life",
+  "emoji": "🧳",
+  "accent": "#5A7D9A",
+  "category": "Changes and loss",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "Changes",
+   "Navigating a Big Change"
+  ],
+  "shortDescription": "Big changes like a move, a new school or a family change can bring lots of feelings. Some things change, and some stay the same.",
+  "description": "Naming what is and isn’t changing restores a sense of predictability; children cope better with change when the stable parts are made visible.",
+  "approach": "Coping with transitions",
+  "modalities": [
+   "Narrative Therapy",
+   "CBT"
+  ],
+  "goals": [
+   "Grief and loss",
+   "Resilience",
+   "Emotional expression"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Deep dive",
+  "therapistInstructions": [
+   "Use for moves, new schools, separation or divorce, a new sibling or medical changes.",
+   "Correct misunderstandings gently, especially self-blame.",
+   "Involve caregivers in the “what stays the same” list."
+  ],
+  "clientInstructions": "Big changes like a move, a new school or a family change can bring lots of feelings. Some things change, and some stay the same.",
+  "contents": [
+   "What’s changing",
+   "What stays the same",
+   "How I feel about it (pick any)",
+   "Questions or worries I have",
+   "People who can help me",
+   "Draw what’s next"
+  ]
+ },
+ {
+  "id": "two-homes",
+  "kiteId": "two-homes",
+  "title": "My Two Homes",
+  "emoji": "🏠",
+  "accent": "#5A7D9A",
+  "category": "Changes and loss",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "Living Between Two Homes"
+  ],
+  "shortDescription": "Having two homes can feel good, hard and mixed up, all at once. Let’s look at both.",
+  "description": "Children adjust better when both homes feel predictable, when they’re kept out of adult conflict, and when they hear clearly that the separation isn’t their fault.",
+  "approach": "Coping with separation or divorce",
+  "modalities": [
+   "Narrative Therapy",
+   "Art-based intervention"
+  ],
+  "goals": [
+   "Grief and loss",
+   "Emotional expression",
+   "Coping skills"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Deep dive",
+  "therapistInstructions": [
+   "Keep it neutral about both homes, and don’t ask the child to compare parents.",
+   "Listen for self-blame, for carrying messages or for taking sides.",
+   "Share ideas with caregivers only with the child’s okay, unless there’s a safety concern."
+  ],
+  "clientInstructions": "Having two homes can feel good, hard and mixed up, all at once. Let’s look at both.",
+  "contents": [
+   "Draw who and what is in each home",
+   "Things I like at one home",
+   "Things I like at the other",
+   "What stays the same in both homes",
+   "What helps on switching days",
+   "Something that’s hard about it"
+  ]
+ },
+ {
+  "id": "story-bridge",
+  "kiteId": "story-bridge",
+  "title": "The Story Bridge",
+  "emoji": "🌉",
+  "accent": "#5A7D9A",
+  "category": "Changes and loss",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Make up a character who’s going through a change, and tell the story of what helps them across. You’re the storyteller.",
+  "description": "A made-up character gives enough distance to explore change, strengths and hopes safely.",
+  "approach": "Narrative therapy",
+  "modalities": [
+   "Narrative Therapy",
+   "Play Therapy"
+  ],
+  "goals": [
+   "Resilience",
+   "Grief and loss",
+   "Emotional expression",
+   "Self-expression"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 20,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Let them choose the character and the change.",
+   "Wonder aloud about what the character knows, who could help and what they’d like next.",
+   "Don’t point out links to real life; let them decide whether there are any."
+  ],
+  "clientInstructions": "Make up a character who’s going through a change, and tell the story of what helps them across. You’re the storyteller.",
+  "contents": [
+   "My character is",
+   "The change they’re facing",
+   "Draw their journey across",
+   "What helps them across?",
+   "The hardest part of the bridge",
+   "What’s in the next chapter?"
+  ]
+ },
+ {
+  "id": "remembering",
+  "kiteId": "remembering",
+  "title": "Remembering Someone Special",
+  "emoji": "🕯️",
+  "accent": "#5A7D9A",
+  "category": "Changes and loss",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "When someone we love dies or leaves, remembering them can help. This could be a person or a pet.",
+  "description": "Making memories concrete and naming mixed feelings supports healthy grieving and continuing bonds with the person or pet who died.",
+  "approach": "Grief support",
+  "modalities": [
+   "Narrative Therapy",
+   "Art-based intervention"
+  ],
+  "goals": [
+   "Grief and loss",
+   "Emotional expression"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 20,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Deep dive",
+  "therapistInstructions": [
+   "Let the young person lead and set the pace; it’s fine to do part of it and come back.",
+   "All feelings are welcome, including relief, anger or none at all.",
+   "Watch for self-blame, and loop in caregivers about how the family remembers."
+  ],
+  "clientInstructions": "When someone we love dies or leaves, remembering them can help. This could be a person or a pet.",
+  "contents": [
+   "Who I’m remembering",
+   "Draw a favorite memory",
+   "Things I miss",
+   "Feelings I have (all feelings are okay)",
+   "Ways to remember and stay connected",
+   "Something I want to tell them"
+  ]
+ },
+ {
+  "id": "helping-hand",
+  "kiteId": "helping-hand",
+  "title": "My Helping Hand",
+  "emoji": "✋",
+  "accent": "#3F5BD9",
+  "category": "Safety and support",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Color the hand. On each finger, write one grown-up you can go to for help.",
+  "description": "Identifies five trusted adults the child could tell if they feel unsafe, worried or upset.",
+  "approach": "Support network and safety planning",
+  "modalities": [
+   "Psychoeducation",
+   "Trauma-Informed Interventions"
+  ],
+  "goals": [
+   "Coping skills",
+   "Communication"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)"
+  ],
+  "ages": "4–11",
+  "durationMinutes": 10,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Encourage a mix of home, school and community.",
+   "Check that the child knows how to reach each person, and revisit the hand from time to time as relationships change."
+  ],
+  "clientInstructions": "Color the hand. On each finger, write one grown-up you can go to for help.",
+  "contents": [
+   "My hand",
+   "My helpers",
+   "Times I might need my helping hand"
+  ]
+ },
+ {
+  "id": "safety-plan",
+  "kiteId": "safety-plan",
+  "title": "My Safety Plan",
+  "emoji": "🛟",
+  "accent": "#3F5BD9",
+  "category": "Safety and support",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "A plan for getting through a really hard moment, made ahead of time while you’re feeling okay. Fill it in with your therapist, in your own words.",
+  "description": "A written, step-by-step crisis plan of warning signs, coping steps and supports, following the structure of the Stanley-Brown Safety Planning Intervention, a recommended practice for young people at risk of suicide.",
+  "approach": "Safety planning (Stanley-Brown structure)",
+  "modalities": [
+   "Trauma-Informed Interventions",
+   "Psychoeducation"
+  ],
+  "goals": [
+   "Coping skills",
+   "Distress tolerance"
+  ],
+  "ageGroups": [
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "12–17",
+  "durationMinutes": 30,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Deep dive",
+  "therapistInstructions": [
+   "Complete it together as part of your risk assessment and clinical judgment, never as a stand-alone tool.",
+   "Use the teen’s own words, involve caregivers as appropriate, discuss making the environment safer, and make sure the teen keeps a copy (print it or photograph it).",
+   "Review and update it regularly."
+  ],
+  "clientInstructions": "A plan for getting through a really hard moment, made ahead of time while you’re feeling okay. Fill it in with your therapist, in your own words.",
+  "contents": [
+   "1. Warning signs: thoughts, feelings or situations that tell me a hard time might be starting",
+   "2. Things I can do on my own to get through it",
+   "3. People and places that help take my mind off things",
+   "4. People I can reach out to for help",
+   "5. My therapist or counselor",
+   "Another professional or trusted adult",
+   "6. Making my space safer: what I’ll do, and who will help",
+   "7. The things that matter most to me"
+  ]
+ },
+ {
+  "id": "strengths-shield",
+  "kiteId": "strengths-shield",
+  "title": "My Strengths Shield",
+  "emoji": "🛡️",
+  "accent": "#E8B10F",
+  "category": "Strengths and values",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Everyone has strengths that protect them like a shield. Let’s find yours!",
+  "description": "Counters negative self-talk by building a concrete picture of the young person’s strengths.",
+  "approach": "Strengths-based self-esteem work",
+  "modalities": [
+   "Narrative Therapy",
+   "Social-Emotional Learning"
+  ],
+  "goals": [
+   "Self-esteem",
+   "Resilience"
+  ],
+  "ageGroups": [
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "7–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Ask for evidence: “When were you brave?” Add strengths that others have noticed too."
+  ],
+  "clientInstructions": "Everyone has strengths that protect them like a shield. Let’s find yours!",
+  "contents": [
+   "Draw in each part of your shield",
+   "Strengths I have",
+   "A nice thing someone said about me"
+  ]
+ },
+ {
+  "id": "three-good-things",
+  "kiteId": "three-good-things",
+  "title": "Three Good Things",
+  "emoji": "🌈",
+  "accent": "#E8B10F",
+  "category": "Strengths and values",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Think of three good things that happened. Big or small, they all count.",
+  "description": "Noticing good things, and why they happened, builds optimism and a sense of connection.",
+  "approach": "Positive psychology (gratitude)",
+  "modalities": [
+   "CBT",
+   "Mindfulness"
+  ],
+  "goals": [
+   "Depression",
+   "Resilience"
+  ],
+  "ageGroups": [
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "7–17",
+  "durationMinutes": 10,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Works well as a weekly routine.",
+   "Prompt for small things: a good lunch, a laugh, a sunny walk."
+  ],
+  "clientInstructions": "Think of three good things that happened. Big or small, they all count.",
+  "contents": [
+   "My good things",
+   "Someone I’m thankful for, and why",
+   "Draw one of your good things"
+  ]
+ },
+ {
+  "id": "values-compass",
+  "kiteId": "values-compass",
+  "title": "My Values Compass",
+  "emoji": "🧭",
+  "accent": "#E8B10F",
+  "category": "Strengths and values",
+  "kind": "Worksheet",
+  "otherTitles": [],
+  "shortDescription": "Values are what you want to stand for: directions, not finish lines. Knowing them makes hard choices clearer.",
+  "description": "Acceptance and Commitment Therapy uses values to motivate action, even when feelings are hard. For teens, it also supports identity development.",
+  "approach": "Values work (ACT)",
+  "modalities": [
+   "ACT"
+  ],
+  "goals": [
+   "Self-esteem",
+   "Self-expression"
+  ],
+  "ageGroups": [
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "12–17",
+  "durationMinutes": 20,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Distinguish values (“being a loyal friend”) from goals (“make the team”).",
+   "Keep actions small and doable this week.",
+   "Ask what gets in the way without judging."
+  ],
+  "clientInstructions": "Values are what you want to stand for: directions, not finish lines. Knowing them makes hard choices clearer.",
+  "contents": [
+   "Values that matter to me",
+   "My top three, and one small step for each this week",
+   "What gets in the way?"
+  ]
+ },
+ {
+  "id": "magic-wand",
+  "kiteId": "magic-wand",
+  "title": "The Magic Wand",
+  "emoji": "🪄",
+  "accent": "#E8B10F",
+  "category": "Strengths and values",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "My Magic Wand",
+   "If Things Were Better"
+  ],
+  "shortDescription": "Imagine a magic wand fixed the problem while you were asleep. How would you know in the morning?",
+  "description": "The miracle question turns attention from what’s wrong to what the young person wants, in small, visible details. Scaling then finds what’s already working.",
+  "approach": "Solution-focused brief therapy (miracle and scaling questions)",
+  "modalities": [
+   "Solution-Focused Therapy"
+  ],
+  "goals": [
+   "Problem-solving",
+   "Self-expression"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Go slowly and ask “What else?” If the wish is impossible, such as a parent coming back, honor it and ask what would feel different.",
+   "Always ask why the number isn’t lower: that’s where the strengths are."
+  ],
+  "clientInstructions": "Imagine a magic wand fixed the problem while you were asleep. How would you know in the morning?",
+  "contents": [
+   "Draw the day after the magic",
+   "The first thing I’d notice",
+   "What I’d be doing differently",
+   "Who would notice, and what would they see?",
+   "If 10 is the magic day, where are things now?",
+   "Why that number and not a lower one?",
+   "What would one number higher look like?"
+  ]
+ },
+ {
+  "id": "kind-to-myself",
+  "kiteId": "kind-to-myself",
+  "title": "Be a Friend to Me",
+  "emoji": "🫶",
+  "accent": "#E8B10F",
+  "category": "Strengths and values",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "Self-Compassion Break"
+  ],
+  "shortDescription": "We’re often kinder to our friends than to ourselves. Let’s practice being your own good friend.",
+  "description": "Self-compassion means noticing that something is hard, remembering that everyone struggles, and responding with kindness. In studies of teens, it goes along with less anxiety and low mood.",
+  "approach": "Self-compassion",
+  "modalities": [
+   "CBT",
+   "Mindfulness"
+  ],
+  "goals": [
+   "Self-esteem",
+   "Depression"
+  ],
+  "ageGroups": [
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "7–17",
+  "durationMinutes": 10,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "Start with the friend version; it’s far easier.",
+   "Then read their own words back to them.",
+   "If kindness feels fake, aim for fair instead."
+  ],
+  "clientInstructions": "We’re often kinder to our friends than to ourselves. Let’s practice being your own good friend.",
+  "contents": [
+   "Something that felt hard, or a mistake I made",
+   "What I said to myself",
+   "What I’d say to my friend",
+   "1. This is hard because…",
+   "2. Other kids feel this way too, like when…",
+   "3. A kind thing I can tell myself",
+   "A kind thing I can do for me"
+  ]
+ },
+ {
+  "id": "my-goal",
+  "kiteId": "my-goal",
+  "title": "My Goal Mountain",
+  "emoji": "⛰️",
+  "accent": "#E8B10F",
+  "category": "Strengths and values",
+  "kind": "Worksheet",
+  "otherTitles": [
+   "One Goal, Small Steps"
+  ],
+  "shortDescription": "Big goals are like mountains. You climb them one small step at a time.",
+  "description": "Small, specific steps with a time and place, plus a plan for obstacles, make follow-through more likely than a big intention on its own.",
+  "approach": "Goal setting and if-then planning",
+  "modalities": [
+   "Motivational Interviewing",
+   "Solution-Focused Therapy"
+  ],
+  "goals": [
+   "Problem-solving",
+   "Resilience",
+   "Self-esteem"
+  ],
+  "ageGroups": [
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "7–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Growing challenge",
+  "therapistInstructions": [
+   "The goal has to be theirs.",
+   "Ask “How confident are you, 0 to 10?” and shrink the first step until it’s at least a 7."
+  ],
+  "clientInstructions": "Big goals are like mountains. You climb them one small step at a time.",
+  "contents": [
+   "⛰️ My goal",
+   "Why I want it",
+   "My steps (start at the bottom)",
+   "If this gets in the way…",
+   "…then I’ll",
+   "Who can help or cheer me on",
+   "How sure am I that I can do step 1?"
+  ]
+ },
+ {
+  "id": "draw-guess",
+  "kiteId": "draw-guess",
+  "title": "Draw & Guess",
+  "emoji": "✏️",
+  "accent": "#14A5A0",
+  "category": "Play",
+  "kind": "Game",
+  "otherTitles": [],
+  "shortDescription": "Draw what’s on your secret card, without words or letters. The other person guesses. Then talk about it!",
+  "description": "A Pictionary-style game that rehearses feelings, coping and situation vocabulary. The talk prompt after each round turns play into processing, and turn-taking builds rapport.",
+  "approach": "Therapeutic game (feelings and coping vocabulary)",
+  "modalities": [
+   "Play Therapy",
+   "Play-based intervention"
+  ],
+  "goals": [
+   "Emotional expression",
+   "Social skills",
+   "Creativity"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "On two devices, only the drawer sees the card.",
+   "On one shared screen, the drawer taps Peek while the guesser looks away.",
+   "Keep the talk prompts brief and follow the child’s lead."
+  ],
+  "clientInstructions": "Draw what’s on your secret card, without words or letters. The other person guesses. Then talk about it!",
+  "contents": [
+   "Secret cards and a drawing board"
+  ]
+ },
+ {
+  "id": "talk-tower",
+  "kiteId": "talk-tower",
+  "title": "Talk Tower",
+  "emoji": "🧱",
+  "accent": "#14A5A0",
+  "category": "Play",
+  "kind": "Game",
+  "otherTitles": [],
+  "shortDescription": "Take turns pulling a block and answering its question. Choose carefully: a row with too few blocks can’t hold up the tower!",
+  "description": "A Jenga-style question game, a popular way to adapt everyday games for therapy. The game structure lowers the pressure of answering personal questions.",
+  "approach": "Therapeutic game (rapport and disclosure)",
+  "modalities": [
+   "Play Therapy",
+   "Play-based intervention"
+  ],
+  "goals": [
+   "Communication",
+   "Social skills",
+   "Emotional expression"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Answer questions yourself too, and allow passes; a pass is information as well.",
+   "The tower follows real stacking rules: a row stands while it keeps its middle block or both outside blocks, pulled blocks go on top, and the top row can’t be pulled.",
+   "Planning which block is safe is a natural chance to practice slowing down.",
+   "Colors: pink feelings, orange about me, blue people, green fun, purple wild cards."
+  ],
+  "clientInstructions": "Take turns pulling a block and answering its question. Choose carefully: a row with too few blocks can’t hold up the tower!",
+  "contents": [
+   "A tower of question blocks"
+  ]
+ },
+ {
+  "id": "feelings-match",
+  "kiteId": "feelings-match",
+  "title": "Feelings Match",
+  "emoji": "🃏",
+  "accent": "#14A5A0",
+  "category": "Play",
+  "kind": "Game",
+  "otherTitles": [
+   "Emotion Match"
+  ],
+  "shortDescription": "Match each face to its feeling word. Flip two cards at a time.",
+  "description": "A memory game that builds emotion vocabulary. Each match is a natural prompt to talk about a time the young person felt that way.",
+  "approach": "Therapeutic game (emotion vocabulary)",
+  "modalities": [
+   "Play Therapy",
+   "Play-based intervention"
+  ],
+  "goals": [
+   "Emotional identification",
+   "Emotional awareness"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 10,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Take turns flipping.",
+   "Use the prompt after each match lightly; one or two good conversations beat finishing the board."
+  ],
+  "clientInstructions": "Match each face to its feeling word. Flip two cards at a time.",
+  "contents": [
+   "A set of cards to pair up"
+  ]
+ },
+ {
+  "id": "kite-trail",
+  "kiteId": "kite-trail",
+  "title": "Kite Trail",
+  "emoji": "🪁",
+  "accent": "#14A5A0",
+  "category": "Play",
+  "kind": "Game",
+  "otherTitles": [],
+  "shortDescription": "Roll, fly your kite along the string and do what the space says. Everyone wins when all the kites land!",
+  "description": "Board games are a mainstay of child therapy: turns, waiting and luck are practice in themselves, and the game carries the questions so you don’t have to.",
+  "approach": "Therapeutic board game (feelings, thoughts, coping and connection)",
+  "modalities": [
+   "Play Therapy",
+   "Play-based intervention",
+   "Social-Emotional Learning"
+  ],
+  "goals": [
+   "Emotional identification",
+   "Coping skills",
+   "Communication"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Play as an equal and answer honestly at a level that fits.",
+   "Anyone can pass.",
+   "It’s cooperative, so nobody loses.",
+   "On one device, take turns rolling; in a live session, each person has their own kite."
+  ],
+  "clientInstructions": "Roll, fly your kite along the string and do what the space says. Everyone wins when all the kites land!",
+  "contents": [
+   "A game board with cards"
+  ]
+ },
+ {
+  "id": "charades",
+  "kiteId": "charades",
+  "title": "Feelings Charades",
+  "emoji": "🎭",
+  "accent": "#14A5A0",
+  "category": "Play",
+  "kind": "Game",
+  "otherTitles": [],
+  "shortDescription": "Act out your secret card with your face and body. No talking! The other person guesses.",
+  "description": "Showing and reading feelings through faces and bodies builds emotion recognition, and moving around helps children who find sitting and talking hard.",
+  "approach": "Therapeutic game (emotion expression and recognition)",
+  "modalities": [
+   "Play Therapy",
+   "Play-based intervention"
+  ],
+  "goals": [
+   "Emotional identification",
+   "Emotional expression",
+   "Social skills"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 10,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Works in the same room or on a video call.",
+   "Model big expressions first.",
+   "On one device, tap Peek while the guesser looks away.",
+   "Exaggerate, then ask what clues gave it away."
+  ],
+  "clientInstructions": "Act out your secret card with your face and body. No talking! The other person guesses.",
+  "contents": [
+   "Secret cards to act out"
+  ]
+ },
+ {
+  "id": "squiggle-game",
+  "kiteId": "squiggle-game",
+  "title": "Squiggle Game",
+  "emoji": "〰️",
+  "accent": "#14A5A0",
+  "category": "Play",
+  "kind": "Game",
+  "otherTitles": [],
+  "shortDescription": "One person draws a quick squiggle. The other turns it into a picture. Then swap!",
+  "description": "A shared drawing game for rapport and for letting themes come up through pictures and stories.",
+  "approach": "Play therapy (Winnicott’s squiggle game)",
+  "modalities": [
+   "Play Therapy",
+   "Art-based intervention"
+  ],
+  "goals": [
+   "Self-expression",
+   "Emotional expression",
+   "Creativity"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)"
+  ],
+  "ages": "4–11",
+  "durationMinutes": 15,
+  "formats": [
+   "Individual"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Each person draws in their own color, so turns are easy to see.",
+   "It’s play, not a test; don’t read too much into any one picture."
+  ],
+  "clientInstructions": "One person draws a quick squiggle. The other turns it into a picture. Then swap!",
+  "contents": [
+   "Round 1",
+   "What is it? Tell its story.",
+   "Round 2"
+  ]
+ },
+ {
+  "id": "free-draw",
+  "kiteId": "free-draw",
+  "title": "Creative Drawing Studio",
+  "emoji": "🎨",
+  "accent": "#14A5A0",
+  "category": "Play",
+  "kind": "Game",
+  "otherTitles": [],
+  "shortDescription": "Make anything you like. There’s no right picture.",
+  "description": "An open board for whatever the session needs.",
+  "approach": "Open play",
+  "modalities": [
+   "Art-based intervention",
+   "Play Therapy"
+  ],
+  "goals": [
+   "Self-expression",
+   "Emotional expression",
+   "Creativity",
+   "Relaxation"
+  ],
+  "ageGroups": [
+   "Early childhood (3–5)",
+   "Children (6–8)",
+   "Preteens (9–12)",
+   "Adolescents (13–17)"
+  ],
+  "ages": "4–17",
+  "durationMinutes": 20,
+  "formats": [
+   "Individual",
+   "Group"
+  ],
+  "difficulty": "Gentle start",
+  "therapistInstructions": [
+   "Offer colors, shapes, stickers and the fill bucket without suggesting what to make.",
+   "Ask before commenting on what it might mean.",
+   "It also works for tic-tac-toe, a family map, a timeline, or doodling while you talk."
+  ],
+  "clientInstructions": "Make anything you like. There’s no right picture.",
+  "contents": [
+   "Drawing board"
+  ]
+ }
+]

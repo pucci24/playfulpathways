@@ -1,5 +1,9 @@
 # Secure shared game sessions
 
+> **Not in use right now.** Live sessions run through Kite (see the main README). This
+> describes the prototype's server-run invitations, whose database and function code are
+> kept as the starting point for linking sessions to therapist accounts.
+
 The application now has a server-backed therapist/client session flow. It
 requires the Supabase database migration and Edge Function deployment below;
 local sample games alone are not sufficient to authorize a session.

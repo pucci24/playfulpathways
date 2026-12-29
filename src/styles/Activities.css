@@ -1,0 +1,42 @@
+/* Activity pictures and the details page, shared by the library, home and portal. */
+.game-emoji { display: grid; width: 100%; height: 100%; place-items: center; background: color-mix(in srgb, var(--accent) 17%, #fffefa); font-size: 68px; line-height: 1; }
+.game-artwork > .game-emoji, .pp-game-visual > .game-emoji { position: absolute; inset: 0; }
+.portal-game-art > .game-emoji { font-size: 46px; border-radius: inherit; }
+.portal-game-art { overflow: hidden; padding: 0; }
+.admin-preview-side > .game-emoji { height: 150px; border-radius: 16px; margin-bottom: 14px; }
+.admin-preview-side > .admin-primary-button { margin-bottom: 18px; }
+
+.activity-library-page .activity-game-card .activity-format-pill,
+.activity-library-page .activity-game-card .game-duration,
+.activity-library-page .activity-game-card-content .game-category { font-size: 12px; letter-spacing: 0; text-transform: none; }
+.activity-library-page .activity-game-card .activity-explore-link,
+.activity-library-page .activity-game-card .activity-game-card-meta { font-size: 13px; }
+.activity-library-page .activity-game-card-content .game-card-description { font-size: 14px; }
+.pp-game-tag { font-size: 12px; letter-spacing: 0; text-transform: none; }
+.pp-game-meta { font-size: 13px; }
+
+.details-title-row { display: flex; align-items: center; gap: 18px; }
+.details-title-row .game-emoji { flex: 0 0 auto; width: 84px; height: 84px; border-radius: 22px; font-size: 46px; }
+.details-title-row h1 { margin: 0; }
+.details-other-titles { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+.details-no-launch { max-width: 24ch; color: var(--muted); }
+.details-contents { columns: 2; column-gap: 32px; margin: 14px 0 18px; padding-left: 20px; }
+.details-contents li { break-inside: avoid; padding: 4px 0; line-height: 1.45; }
+.details-why { line-height: 1.65; }
+.auth-form-message a { color: inherit; }
+@media (max-width: 620px) {
+  .details-contents { columns: 1; }
+  .details-title-row .game-emoji { width: 62px; height: 62px; font-size: 34px; border-radius: 16px; }
+}
+
+.details-title-row + .details-description { margin-top: 16px; }
+.pp-hero-join { margin: 18px 0 0; color: var(--pp-muted); font-size: 15px; }
+.pp-hero-join a { color: var(--pp-forest); font-weight: 700; }
+.filter-toggle { display: none; }
+@media (max-width: 760px) {
+  .filter-toggle { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; border: 0; background: none; color: var(--ink); font: 700 16px/1.2 inherit; font-family: inherit; cursor: pointer; }
+  .filter-toggle::after { content: '+'; font-size: 22px; font-weight: 400; }
+  .is-open > .filter-toggle::after { content: '–'; }
+  .library-sidebar:not(.is-open) > :not(.filter-toggle), .library-sidebar .filter-heading-row { display: none; }
+  .activity-library-page .activity-library-layout .library-sidebar:not(.is-open) { padding: 6px 18px; }
+}

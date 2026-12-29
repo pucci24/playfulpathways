@@ -35,28 +35,6 @@ export const supabase = isSupabaseConfigured
     })
   : null
 
-export function createSharedSessionClient(accessToken: string) {
-  if (!isSupabaseConfigured || !supabase) {
-    throw new Error(supabaseConfigurationError)
-  }
-  if (!accessToken) {
-    throw new Error('Shared-session access is missing. Reopen the invitation link.')
-  }
-
-  const client = createClient(projectUrl, publishableKey, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-      detectSessionInUrl: false,
-    },
-    global: {
-      headers: { Authorization: `Bearer ${accessToken}` },
-    },
-  })
-  client.realtime.setAuth(accessToken)
-  return client
-}
-
 export async function testSupabaseConnection() {
   if (!isSupabaseConfigured) {
     throw new Error(supabaseConfigurationError)

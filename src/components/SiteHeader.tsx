@@ -1,4 +1,5 @@
 import useAuth from '../auth/useAuth'
+import { KITE_JOIN_URL, KITE_URL } from '../lib/launch'
 
 export function BrandMark() {
   return (
@@ -48,6 +49,9 @@ export default function SiteHeader({
         >
           Games Library
         </a>
+        <a className="nav-link" href={KITE_URL}>
+          Session Room
+        </a>
         {showAdmin && (
           <a
             aria-label="Administrator dashboard"
@@ -66,8 +70,8 @@ export default function SiteHeader({
           Therapist Portal
         </a>
       </nav>
-      <a className="header-cta" href="#library">
-        Explore games <span aria-hidden="true">↗</span>
+      <a className="header-cta" href={KITE_JOIN_URL}>
+        Join a session
       </a>
     </header>
   )

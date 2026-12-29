@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import GamePreview from '../../components/GamePreview'
+import { GameArt } from '../../components/GameCard'
+import { launchHref, tryHref } from '../../lib/launch'
 import { GAME_STATUS_LABELS, type TherapeuticGame } from '../../types/game'
 
 type PreviewMode = 'therapist' | 'child'
@@ -11,6 +12,7 @@ export default function AdminGamePreviewPage({
   game: TherapeuticGame
   onApprove: () => void
 }) {
+  const open = tryHref(game) ?? launchHref(game)
   const [mode, setMode] = useState<PreviewMode>('therapist')
 
   return (
@@ -30,8 +32,8 @@ export default function AdminGamePreviewPage({
       </div>
 
       <div className="admin-editor-notice" role="note">
-        Preview only. Status labels and fictional sample content do not
-        represent clinical review or approval for real client use.
+        “Approved” means visible in the library. It doesn’t mean the activity
+        has had a clinical review.
       </div>
 
       <div aria-label="Choose preview audience" className="admin-preview-tabs">
@@ -71,7 +73,8 @@ export default function AdminGamePreviewPage({
             </div>
           </section>
           <aside className="admin-panel admin-preview-side">
-            <GamePreview game={game} />
+            <GameArt game={game} />
+            {open ? <a className="admin-primary-button" href={open}>Open the activity</a> : <p>Nothing to open yet. Choose an activity in Edit.</p>}
             <h3>Activity at a glance</h3>
             <dl className="admin-preview-facts">
               <div>
@@ -100,14 +103,13 @@ export default function AdminGamePreviewPage({
             <p className="admin-client-instructions">
               {game.clientInstructions}
             </p>
-            <GamePreview game={game} />
+            {open && <a className="admin-primary-button" href={open}>Open the activity</a>}
             <p className="admin-preview-content">
               <span>Activity</span>
               {game.activityContent}
             </p>
             <p className="admin-preview-disclaimer">
-              This is a local preview. It does not create a child account,
-              secure link, or saved activity.
+              Opening it from here saves nothing.
             </p>
           </div>
         </section>
