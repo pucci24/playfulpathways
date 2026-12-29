@@ -1,20 +1,12 @@
 import type { CreaturePartDefinition } from '../types'
 
-/**
- * Default creature customization parts.
- *
- * These are placeholder definitions that drive the creature system's
- * customization slots. Actual textures are generated programmatically
- * in BootScene so Phase 0 has no external asset dependencies.
- */
+/** Parts a player can put on their creature. Locked ones are earned by exploring. */
 export const CREATURE_PARTS: CreaturePartDefinition[] = [
   // Bodies
   {
     id: 'round',
     category: 'body',
     label: 'Round Body',
-    textureKey: 'body-round',
-    tint: 0x2d6a4f,
     unlocked: true,
     default: true,
   },
@@ -22,8 +14,6 @@ export const CREATURE_PARTS: CreaturePartDefinition[] = [
     id: 'plump',
     category: 'body',
     label: 'Plump Body',
-    textureKey: 'body-plump',
-    tint: 0x8fa796,
     unlocked: false,
   },
   // Bellies
@@ -31,8 +21,6 @@ export const CREATURE_PARTS: CreaturePartDefinition[] = [
     id: 'oval',
     category: 'belly',
     label: 'Oval Belly',
-    textureKey: 'belly-oval',
-    tint: 0xe8d2b5,
     unlocked: true,
     default: true,
   },
@@ -40,8 +28,6 @@ export const CREATURE_PARTS: CreaturePartDefinition[] = [
     id: 'patch',
     category: 'belly',
     label: 'Patch Belly',
-    textureKey: 'belly-patch',
-    tint: 0xf0b6ce,
     unlocked: false,
   },
   // Eyes
@@ -49,8 +35,6 @@ export const CREATURE_PARTS: CreaturePartDefinition[] = [
     id: 'big',
     category: 'eyes',
     label: 'Big Eyes',
-    textureKey: 'eyes-big',
-    tint: 0xffffff,
     unlocked: true,
     default: true,
   },
@@ -58,8 +42,6 @@ export const CREATURE_PARTS: CreaturePartDefinition[] = [
     id: 'sleepy',
     category: 'eyes',
     label: 'Sleepy Eyes',
-    textureKey: 'eyes-sleepy',
-    tint: 0xe8eadf,
     unlocked: false,
   },
   // Mouths
@@ -67,8 +49,6 @@ export const CREATURE_PARTS: CreaturePartDefinition[] = [
     id: 'smile',
     category: 'mouth',
     label: 'Smile',
-    textureKey: 'mouth-smile',
-    tint: 0x2d6a4f,
     unlocked: true,
     default: true,
   },
@@ -76,8 +56,6 @@ export const CREATURE_PARTS: CreaturePartDefinition[] = [
     id: 'small',
     category: 'mouth',
     label: 'Small Smile',
-    textureKey: 'mouth-small',
-    tint: 0x2d6a4f,
     unlocked: false,
   },
   // Ears
@@ -85,8 +63,6 @@ export const CREATURE_PARTS: CreaturePartDefinition[] = [
     id: 'round',
     category: 'ears',
     label: 'Round Ears',
-    textureKey: 'ears-round',
-    tint: 0x2d6a4f,
     unlocked: true,
     default: true,
   },
@@ -94,8 +70,6 @@ export const CREATURE_PARTS: CreaturePartDefinition[] = [
     id: 'pointy',
     category: 'ears',
     label: 'Pointy Ears',
-    textureKey: 'ears-pointy',
-    tint: 0x2d6a4f,
     unlocked: false,
   },
   // Accessories
@@ -103,7 +77,6 @@ export const CREATURE_PARTS: CreaturePartDefinition[] = [
     id: 'none',
     category: 'accessory',
     label: 'None',
-    textureKey: 'accessory-none',
     unlocked: true,
     default: true,
   },
@@ -111,8 +84,6 @@ export const CREATURE_PARTS: CreaturePartDefinition[] = [
     id: 'bow',
     category: 'accessory',
     label: 'Bow',
-    textureKey: 'accessory-bow',
-    tint: 0xf0b6ce,
     unlocked: false,
   },
 ]
@@ -128,3 +99,9 @@ export function getPartsByCategory(
 export function getPartById(id: string): CreaturePartDefinition | undefined {
   return CREATURE_PARTS.find((part) => part.id === id)
 }
+
+/** Parts handed out in this order, one for each new activity finished. */
+export const REWARD_ORDER = ['patch', 'pointy', 'sleepy', 'bow', 'small', 'plump']
+
+/** Creature colors are always available; they aren't something to earn. */
+export const BODY_COLORS = ['#6fae8c', '#7aa2d6', '#a98fd0', '#e08a78', '#e9b75e', '#e79bbb', '#8c9a90']

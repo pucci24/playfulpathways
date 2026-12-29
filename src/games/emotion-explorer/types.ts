@@ -23,9 +23,6 @@ export interface CreaturePartDefinition {
   id: string
   category: CreaturePartCategory
   label: string
-  textureKey: string
-  frame?: string | number
-  tint?: number
   unlocked: boolean
   default?: boolean
 }
@@ -44,27 +41,13 @@ export interface GameSaveData {
   unlockedParts: string[]
   collectedEssence: Record<string, number>
   completedSituations: string[]
-  journalEntries: string[]
   boardProgress: BoardProgress
   collectedSkills: string[]
   completedActivities: string[]
-  audioEnabled: boolean
+  /** How many times the path has been walked; later walks bring new cards. */
+  laps: number
   version: number
 }
-
-/** Optional Phaser game configuration overrides. */
-export interface PhaserGameConfig {
-  width?: number | string
-  height?: number | string
-  backgroundColor?: number
-  audioEnabled?: boolean
-}
-
-/**
- * Game mode for Emotion Explorer.
- * Controls presentation and behavior only; not authorization.
- */
-export type GameMode = 'therapist' | 'child' | 'independent'
 
 /** Distinct emotion zones on the game board. */
 export type EmotionZoneType =

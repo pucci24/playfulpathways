@@ -1,0 +1,5 @@
+.explorer-page { padding-top: 20px; padding-bottom: 40px; }
+.explorer-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; color: var(--muted); font-size: 14px; }
+.explorer-game { aspect-ratio: 1000 / 640; width: 100%; max-width: min(1080px, calc((100dvh - 150px) * 1000 / 640)); margin: 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: #e9f3ea; }
+.explorer-game.is-phone { aspect-ratio: 600 / 960; max-width: calc((100dvh - 130px) * 600 / 960); min-width: 290px; }
+.explorer-game canvas { display: block; touch-action: manipulation; }
